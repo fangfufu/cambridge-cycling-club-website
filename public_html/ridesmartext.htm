@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMART & Safe Group Riding Guide | Cycling Club Standards</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0284c7',
+                            600: '#0369a1',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                            accent: '#e11d48'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-text {
+            background: linear-gradient(135deg, #38bdf8 0%, #3b82f6 50%, #e11d48 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .smart-card {
+            transition: all 0.25s ease-in-out;
+        }
+        .smart-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.15);
+        }
+        @media print {
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            body { background: white !important; color: black !important; }
+            .smart-card { break-inside: avoid; border: 1px solid #ccc !important; shadow: none !important; }
+        }
+        .print-only { display: none; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans antialiased min-h-screen selection:bg-sky-500 selection:text-white">
+
+    <!-- Sticky Navigation Header -->
+    <header class="sticky top-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Club Logo & Title -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-500/20">
+                        <i class="fa-solid fa-person-biking text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-heading font-extrabold text-lg tracking-tight text-white block leading-tight">CAMBRIDGE CC</span>
+                        <span class="text-xs text-sky-400 font-medium tracking-wider uppercase">Group Riding Handbook</span>
+                    </div>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="hidden md:flex items-center relative max-w-xs w-full">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 text-slate-400 text-sm"></i>
+                    <input type="text" id="searchInput" onkeyup="filterGuidelines()" placeholder="Filter keywords (e.g., hills, potholes)..." class="w-full bg-slate-800/80 border border-slate-700/80 rounded-full py-1.5 pl-9 pr-4 text-xs text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500 transition-all">
+                </div>
+
+                <!-- Navigation Quick Links -->
+                <nav class="hidden lg:flex items-center space-x-1 text-sm font-medium">
+                    <a href="#section-s" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition">S</a>
+                    <a href="#section-m" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition">M</a>
+                    <a href="#section-a" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition">A</a>
+                    <a href="#section-r" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition">R</a>
+                    <a href="#section-t" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition">T</a>
+                    <a href="#simulator" class="px-3 py-1.5 rounded-lg text-sky-400 hover:bg-sky-500/10 transition"><i class="fa-solid fa-compass-drafting mr-1"></i> Simulator</a>
+                    <a href="#quiz" class="px-3 py-1.5 rounded-lg text-emerald-400 hover:bg-emerald-500/10 transition"><i class="fa-solid fa-circle-question mr-1"></i> Quiz</a>
+                </nav>
+
+                <!-- Action Button -->
+                <div class="flex items-center space-x-2">
+                    <button onclick="window.print()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition">
+                        <i class="fa-solid fa-print"></i>
+                        <span class="hidden sm:inline">Print / PDF</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="relative py-16 lg:py-20 bg-gradient-to-b from-slate-900 via-slate-800/80 to-slate-900 overflow-hidden no-print">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(14,165,233,0.15),transparent_50%)]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-400 border border-sky-500/20 mb-6">
+                <i class="fa-solid fa-shield-halved"></i> Club Standard Practice Guide
+            </span>
+            <h1 class="text-4xl sm:text-6xl font-extrabold font-heading tracking-tight mb-4 text-white">
+                Mastering the <span class="gradient-text">S.M.A.R.T.</span> Group Ride
+            </h1>
+            <p class="max-w-3xl mx-auto text-lg sm:text-xl text-slate-300 font-normal leading-relaxed mb-8">
+                Riding in a pack is faster, easier, and more enjoyable—provided everyone acts predictably. Explore our expanded guide drawn from leading cycling club standards worldwide.
+            </p>
+
+            <!-- SMART Acronym Summary Grid / Quick Jump Tabs -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 max-w-4xl mx-auto text-left">
+                <a href="#section-s" class="bg-slate-800/90 border border-slate-700/80 hover:border-sky-500 p-4 rounded-xl transition group">
+                    <span class="text-2xl font-black text-rose-500 font-heading block group-hover:scale-110 transition-transform">S</span>
+                    <span class="text-sm font-semibold text-white block">Smooth & Steady</span>
+                    <span class="text-xs text-slate-400 block mt-1">Pacing & predictable movement</span>
+                </a>
+                <a href="#section-m" class="bg-slate-800/90 border border-slate-700/80 hover:border-sky-500 p-4 rounded-xl transition group">
+                    <span class="text-2xl font-black text-amber-500 font-heading block group-hover:scale-110 transition-transform">M</span>
+                    <span class="text-sm font-semibold text-white block">Maintain Position</span>
+                    <span class="text-xs text-slate-400 block mt-1">Wheel distance & tight lines</span>
+                </a>
+                <a href="#section-a" class="bg-slate-800/90 border border-slate-700/80 hover:border-sky-500 p-4 rounded-xl transition group">
+                    <span class="text-2xl font-black text-emerald-500 font-heading block group-hover:scale-110 transition-transform">A</span>
+                    <span class="text-sm font-semibold text-white block">Awareness</span>
+                    <span class="text-xs text-slate-400 block mt-1">Scanning & hazard anticipation</span>
+                </a>
+                <a href="#section-r" class="bg-slate-800/90 border border-slate-700/80 hover:border-sky-500 p-4 rounded-xl transition group">
+                    <span class="text-2xl font-black text-sky-400 font-heading block group-hover:scale-110 transition-transform">R</span>
+                    <span class="text-sm font-semibold text-white block">Relay Signals</span>
+                    <span class="text-xs text-slate-400 block mt-1">Hand signals & vocal calls</span>
+                </a>
+                <a href="#section-t" class="col-span-2 sm:col-span-1 bg-slate-800/90 border border-slate-700/80 hover:border-sky-500 p-4 rounded-xl transition group">
+                    <span class="text-2xl font-black text-purple-400 font-heading block group-hover:scale-110 transition-transform">T</span>
+                    <span class="text-sm font-semibold text-white block">Take a Turn</span>
+                    <span class="text-xs text-slate-400 block mt-1">Rotation & pull etiquette</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-20">
+
+        <!-- SECTION: S - Smooth & Steady -->
+        <section id="section-s" class="guideline-category">
+            <div class="flex items-center space-x-4 mb-8">
+                <div class="w-14 h-14 rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center font-heading font-black text-3xl text-rose-500 shadow-lg">
+                    S
+                </div>
+                <div>
+                    <h2 class="text-3xl font-extrabold font-heading text-white">Smooth & Steady</h2>
+                    <p class="text-slate-400 text-sm">Eliminate abrupt changes in speed and trajectory to maintain safety.</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="smart-card bg-slate-800/70 border border-slate-700/80 rounded-2xl p-6">
+                    <div class="flex items-center space-x-3 mb-4 text-rose-400">
+                        <i class="fa-solid fa-gauge-high text-xl"></i>
+                        <h3 class="font-bold text-white text-lg">Consistent Power & Speed</h3>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                        Avoid sudden surges or braking on the flat. When taking a turn at the front, do not accelerate—match the existing pace of the group.
+                    </p>
+                    <ul class="text-xs text-slate-400 space-y-2">
+                        <li class="flex items-start"><i class="fa-solid fa-check text-emerald-400 mr-2 mt-0.5"></i> Keep cadence steady across rolling terrain.</li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-emerald-400 mr-2 mt-0.5"></i> Ease gently off the gas if a gap opens rather than braking hard.</li>
+                    </ul>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="smart-card bg-slate-800/70 border border-slate-700/80 rounded-2xl p-6">
+                    <div class="flex items-center space-x-3 mb-4 text-rose-400">
+                        <i class="fa-solid fa-mountain text-xl"></i>
+                        <h3 class="font-bold text-white text-lg">Standing Out of the Saddle</h3>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                        When rising to pedal on climbs, momentum briefly drops, causing your rear wheel to "kick back" into the rider behind.
+                    </p>
+                    <ul class="text-xs text-slate-400 space-y-2">
+                        <li class="flex items-start"><i class="fa-solid fa-triangle-exclamation text-amber-400 mr-2 mt-0.5"></i> Call "Standing!" or pat your lower back before getting up.</li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-emerald-400 mr-2 mt-0.5"></i> Maintain soft pressure on pedals during the transition.</li>
+                    </ul>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="smart-card bg-slate-800/70 border border-slate-700/80 rounded-2xl p-6">
+                    <div class="flex items-center space-x-3 mb-4 text-rose-400">
+                        <i class="fa-solid fa-chart-line text-xl"></i>
+                        <h3 class="font-bold text-white text-lg">Pacing Climbs Smoothly</h3>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                        Ride at a pace suited to the group when leading up hills. Pushing too hard on gradients fractures the group quickly.
+                    </p>
+                    <ul class="text-xs text-slate-400 space-y-2">
+                        <li class="flex items-start"><i class="fa-solid fa-check text-emerald-400 mr-2 mt-0.5"></i> Ease back slightly at the crest so trailing riders can reconnect.</li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-emerald-400 mr-2 mt-0.5"></i> Don't accelerate immediately over the top of the rise.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: M - Maintain Position -->
+        <section id="section-m" class="guideline-category">
+            <div class="flex items-center space-x-4 mb-8">
+                <div class="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center font-heading font-black text-3xl text-amber-500 shadow-lg">
+                    M
+                </div>
+                <div>
+                    <h2 class="text-3xl font-extrabold font-heading text-white">Maintain Position & Stay Tight</h2>
+                    <p class="text-slate-400 text-sm">Tight line discipline creates aerodynamic efficiency and prevents overlapping crashes.</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="smart-card bg-slate-800/70 border border-slate-700/80 rounded-2xl p-6">
+                    <div class="flex items-center space-x-3 mb-4 text-amber-400">
+                        <i class="fa-solid fa-ban text-xl"></i>
+                        <h3 class="font-bold text-white text-lg">Never Overlap Wheels</h3>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                        Overlapping your front wheel with the rear wheel of the rider ahead is the #1 cause of group crashes.
+                    </p>
+                    <div class="bg-amber-500/10 border-l-4 border-amber-500 p-3 rounded text-xs text-amber-200">
+                        <strong>Rule:</strong> If the rider ahead swerves to avoid a pothole and touches your front wheel, you will fall. Keep your front wheel at least 0.5m behind.
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="smart-card bg-slate-800/70 border border-slate-700/80 rounded-2xl p-6">
+                    <div class="flex items-center space-x-3 mb-4 text-amber-400">
+                        <i class="fa-solid fa-arrows-left-right-to-line text-xl"></i>
+                        <h3 class="font-bold text-white text-lg">Avoid Half-Wheeling</h3>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                        Half-wheeling occurs when a front rider constantly pushes half a wheel ahead of their partner, forcing an inadvertent escalation in pace.
+                    </p>
+                    <ul class="text-xs text-slate-400 space-y-2">
+                        <li class="flex items-start"><i class="fa-solid fa-check text-emerald-400 mr-2 mt-0.5"></i> Keep handlebars aligned with your riding partner.</li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-emerald-400 mr-2 mt-0.5"></i> Communicate if your partner is creeping ahead.</li>
+                    </ul>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="smart-card bg-slate-800/70 border border-slate-700/80 rounded-2xl p-6">
+                    <div class="flex items-center space-x-3 mb-4 text-amber-400">
+                        <i class="fa-solid fa-people-group text-xl"></i>
+                        <h3 class="font-bold text-white text-lg">Two-Abreast Etiquette</h3>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                        Ride two abreast on clear roads to keep the group compact. Single out only when traffic conditions or narrow roads dictate.
+                    </p>
+                    <ul class="text-xs text-slate-400 space-y-2">
+                        <li class="flex items-start"><i class="fa-solid fa-check text-emerald-400 mr-2 mt-0.5"></i> Ride handlebar-to-handlebar (approx. 0.5m apart).</li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-emerald-400 mr-2 mt-0.5"></i> Do not linger in the middle ("three-wide").</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE WIDGET: Paceline & Position Simulator -->
+        <section id="simulator" class="bg-slate-800/90 border border-slate-700/90 rounded-3xl p-6 lg:p-8 no-print">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between mb-6 gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-sky-400 bg-sky-500/10 px-3 py-1 rounded-full border border-sky-500/20">Interactive Visualizer</span>
+                    <h3 class="text-2xl font-bold font-heading text-white mt-1">Group Position & Formation Simulator</h3>
+                    <p class="text-slate-400 text-sm">Visualize wheel spacing, 2-by-2 paceline alignment, and the hazard zone of wheel overlap.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="setSimMode('safe')" id="btn-mode-safe" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-sky-500 text-white shadow-lg transition">Safe 2-Abreast</button>
+                    <button onclick="setSimMode('overlap')" id="btn-mode-overlap" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-700 text-slate-300 hover:bg-slate-600 transition">Danger: Wheel Overlap</button>
+                    <button onclick="setSimMode('single')" id="btn-mode-single" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-700 text-slate-300 hover:bg-slate-600 transition">Single File</button>
+                </div>
+            </div>
+
+            <!-- Canvas Container -->
+            <div class="relative w-full h-80 bg-slate-950 rounded-2xl overflow-hidden border border-slate-800 flex items-center justify-center">
+                <canvas id="pacelineCanvas" class="w-full h-full block"></canvas>
+                <div id="simOverlay" class="absolute bottom-4 left-4 right-4 bg-slate-900/90 backdrop-blur border border-slate-800 p-3 rounded-xl text-xs text-slate-300 flex items-center justify-between">
+                    <span id="simStatusText"><i class="fa-solid fa-circle-check text-emerald-400 mr-2"></i> Standard two-abreast format. Maintaining safe 1-wheel gap.</span>
+                    <span class="text-slate-500 font-mono text-[10px]">Canvas Interactive Engine</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: A - Awareness -->
+        <section id="section-a" class="guideline-category">
+            <div class="flex items-center space-x-4 mb-8">
+                <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center font-heading font-black text-3xl text-emerald-500 shadow-lg">
+                    A
+                </div>
+                <div>
+                    <h2 class="text-3xl font-extrabold font-heading text-white">Awareness</h2>
+                    <p class="text-slate-400 text-sm">Look beyond the tire in front of you. Anticipate hazards and road conditions early.</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="smart-card bg-slate-800/70 border border-slate-700/80 rounded-2xl p-6">
+                    <div class="flex items-center space-x-3 mb-4 text-emerald-400">
+                        <i class="fa-solid fa-eye text-xl"></i>
+                        <h3 class="font-bold text-white text-lg">Look Past the Wheel Ahead</h3>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                        Never stare fixedly at the rear wheel directly in front. Scan 3–5 riders ahead through shoulders and helmets to spot upcoming obstacles.
+                    </p>
+                    <ul class="text-xs text-slate-400 space-y-2">
+                        <li class="flex items-start"><i class="fa-solid fa-check text-emerald-400 mr-2 mt-0.5"></i> Read brake lights and body language up the line.</li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-emerald-400 mr-2 mt-0.5"></i> Maintain peripheral awareness of road edges.</li>
+                    </ul>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="smart-card bg-slate-800/70 border border-slate-700/80 rounded-2xl p-6">
+                    <div class="flex items-center space-x-3 mb-4 text-emerald-400">
+                        <i class="fa-solid fa-signs-post text-xl"></i>
+                        <h3 class="font-bold text-white text-lg">Roundabouts & Junctions</h3>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                        Each individual rider is responsible for confirming junctions are clear. Do not blindly follow the wheel ahead into an intersection.
+                    </p>
+                    <ul class="text-xs text-slate-400 space-y-2">
+                        <li class="flex items-start"><i class="fa-solid fa-check text-emerald-400 mr-2 mt-0.5"></i> Call "Clear" or "Car Coming" clearly to assist behind.</li>
+                        <li class="flex items-start"><i class="fa-solid fa-triangle-exclamation text-amber-400 mr-2 mt-0.5"></i> Always perform your own visual safety check.</li>
+                    </ul>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="smart-card bg-slate-800/70 border border-slate-700/80 rounded-2xl p-6">
+                    <div class="flex items-center space-x-3 mb-4 text-emerald-400">
+                        <i class="fa-solid fa-cloud-showers-heavy text-xl"></i>
+                        <h3 class="font-bold text-white text-lg">Weather & Road Surfaces</h3>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                        Wet roads, ice, and fallen leaves increase stopping distances dramatically. Double your spacing in wet conditions.
+                    </p>
+                    <ul class="text-xs text-slate-400 space-y-2">
+                        <li class="flex items-start"><i class="fa-solid fa-check text-emerald-400 mr-2 mt-0.5"></i> Avoid sharp cornering on painted road markings.</li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-emerald-400 mr-2 mt-0.5"></i> Increase gap to 2+ wheel lengths in heavy rain.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: R - Relay Signals (Interactive Library) -->
+        <section id="section-r" class="guideline-category">
+            <div class="flex items-center space-x-4 mb-8">
+                <div class="w-14 h-14 rounded-2xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center font-heading font-black text-3xl text-sky-400 shadow-lg">
+                    R
+                </div>
+                <div>
+                    <h2 class="text-3xl font-extrabold font-heading text-white">Relay Signals</h2>
+                    <p class="text-slate-400 text-sm">Pass messages down the line immediately. Silence at the front puts the back in danger.</p>
+                </div>
+            </div>
+
+            <!-- Signal Cards Grid -->
+            <h3 class="text-lg font-bold font-heading text-white mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-hand text-sky-400"></i> Standard Hand Signals
+            </h3>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+                <!-- Signal 1 -->
+                <div class="bg-slate-800/80 border border-slate-700 p-5 rounded-2xl text-center hover:border-sky-500/50 transition">
+                    <div class="w-12 h-12 rounded-full bg-sky-500/10 text-sky-400 mx-auto flex items-center justify-center text-xl mb-3">
+                        <i class="fa-solid fa-hand-point-down"></i>
+                    </div>
+                    <h4 class="font-bold text-white text-base mb-1">Point to Pothole</h4>
+                    <p class="text-xs text-slate-400">Point directly at road hazard, pothole, or debris on the road surface.</p>
+                </div>
+
+                <!-- Signal 2 -->
+                <div class="bg-slate-800/80 border border-slate-700 p-5 rounded-2xl text-center hover:border-sky-500/50 transition">
+                    <div class="w-12 h-12 rounded-full bg-sky-500/10 text-sky-400 mx-auto flex items-center justify-center text-xl mb-3">
+                        <i class="fa-solid fa-hand-back-fist"></i>
+                    </div>
+                    <h4 class="font-bold text-white text-base mb-1">Hand Behind Back</h4>
+                    <p class="text-xs text-slate-400">Wave hand behind back to direct riders around parked cars or hazards.</p>
+                </div>
+
+                <!-- Signal 3 -->
+                <div class="bg-slate-800/80 border border-slate-700 p-5 rounded-2xl text-center hover:border-sky-500/50 transition">
+                    <div class="w-12 h-12 rounded-full bg-sky-500/10 text-sky-400 mx-auto flex items-center justify-center text-xl mb-3">
+                        <i class="fa-solid fa-hand"></i>
+                    </div>
+                    <h4 class="font-bold text-white text-base mb-1">Hand Raised Open</h4>
+                    <p class="text-xs text-slate-400">Raised palm high signals that the group is stopping or slowing down.</p>
+                </div>
+
+                <!-- Signal 4 -->
+                <div class="bg-slate-800/80 border border-slate-700 p-5 rounded-2xl text-center hover:border-sky-500/50 transition">
+                    <div class="w-12 h-12 rounded-full bg-sky-500/10 text-sky-400 mx-auto flex items-center justify-center text-xl mb-3">
+                        <i class="fa-solid fa-person-biking"></i>
+                    </div>
+                    <h4 class="font-bold text-white text-base mb-1">Elbow Flick</h4>
+                    <p class="text-xs text-slate-400">Flick elbow forward to signal your partner to take over the front turn.</p>
+                </div>
+            </div>
+
+            <!-- Interactive Vocal Call Audio Cards -->
+            <h3 class="text-lg font-bold font-heading text-white mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-bullhorn text-sky-400"></i> Interactive Vocal Calls (Click to Demo)
+            </h3>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <button onclick="playCall('Car back!')" class="bg-slate-800/60 border border-slate-700 hover:border-sky-500/80 p-4 rounded-xl text-left flex items-center justify-between group transition">
+                    <div>
+                        <span class="text-xs text-sky-400 font-mono uppercase block mb-0.5">Rear Traffic</span>
+                        <h4 class="font-bold text-white text-base group-hover:text-sky-300">"CAR BACK!"</h4>
+                        <p class="text-xs text-slate-400 mt-1">Warns group of vehicle approaching from behind.</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-lg bg-slate-700 group-hover:bg-sky-500 group-hover:text-white flex items-center justify-center text-slate-300 transition">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </div>
+                </button>
+
+                <button onclick="playCall('Car front!')" class="bg-slate-800/60 border border-slate-700 hover:border-sky-500/80 p-4 rounded-xl text-left flex items-center justify-between group transition">
+                    <div>
+                        <span class="text-xs text-sky-400 font-mono uppercase block mb-0.5">Head-On Traffic</span>
+                        <h4 class="font-bold text-white text-base group-hover:text-sky-300">"CAR FRONT!"</h4>
+                        <p class="text-xs text-slate-400 mt-1">Warns of oncoming vehicles on narrow roads.</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-lg bg-slate-700 group-hover:bg-sky-500 group-hover:text-white flex items-center justify-center text-slate-300 transition">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </div>
+                </button>
+
+                <button onclick="playCall('Single out!')" class="bg-slate-800/60 border border-slate-700 hover:border-sky-500/80 p-4 rounded-xl text-left flex items-center justify-between group transition">
+                    <div>
+                        <span class="text-xs text-sky-400 font-mono uppercase block mb-0.5">Formation Shift</span>
+                        <h4 class="font-bold text-white text-base group-hover:text-sky-300">"SINGLE OUT!"</h4>
+                        <p class="text-xs text-slate-400 mt-1">Move smoothly from 2-abreast into single file line.</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-lg bg-slate-700 group-hover:bg-sky-500 group-hover:text-white flex items-center justify-center text-slate-300 transition">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </div>
+                </button>
+
+                <button onclick="playCall('Hole left!')" class="bg-slate-800/60 border border-slate-700 hover:border-sky-500/80 p-4 rounded-xl text-left flex items-center justify-between group transition">
+                    <div>
+                        <span class="text-xs text-sky-400 font-mono uppercase block mb-0.5">Surface Hazard</span>
+                        <h4 class="font-bold text-white text-base group-hover:text-sky-300">"HOLE LEFT / RIGHT!"</h4>
+                        <p class="text-xs text-slate-400 mt-1">Combines hand point with clear side call.</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-lg bg-slate-700 group-hover:bg-sky-500 group-hover:text-white flex items-center justify-center text-slate-300 transition">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </div>
+                </button>
+
+                <button onclick="playCall('Slowing!')" class="bg-slate-800/60 border border-slate-700 hover:border-sky-500/80 p-4 rounded-xl text-left flex items-center justify-between group transition">
+                    <div>
+                        <span class="text-xs text-sky-400 font-mono uppercase block mb-0.5">Speed Change</span>
+                        <h4 class="font-bold text-white text-base group-hover:text-sky-300">"SLOWING! / STOPPING!"</h4>
+                        <p class="text-xs text-slate-400 mt-1">Accompanies raised hand prior to junction or hazard.</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-lg bg-slate-700 group-hover:bg-sky-500 group-hover:text-white flex items-center justify-center text-slate-300 transition">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </div>
+                </button>
+
+                <button onclick="playCall('Clear!')" class="bg-slate-800/60 border border-slate-700 hover:border-sky-500/80 p-4 rounded-xl text-left flex items-center justify-between group transition">
+                    <div>
+                        <span class="text-xs text-sky-400 font-mono uppercase block mb-0.5">Junction Check</span>
+                        <h4 class="font-bold text-white text-base group-hover:text-sky-300">"CLEAR!"</h4>
+                        <p class="text-xs text-slate-400 mt-1">Confirms junction is clear for tail end of group.</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-lg bg-slate-700 group-hover:bg-sky-500 group-hover:text-white flex items-center justify-center text-slate-300 transition">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION: T - Take a Turn -->
+        <section id="section-t" class="guideline-category">
+            <div class="flex items-center space-x-4 mb-8">
+                <div class="w-14 h-14 rounded-2xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center font-heading font-black text-3xl text-purple-400 shadow-lg">
+                    T
+                </div>
+                <div>
+                    <h2 class="text-3xl font-extrabold font-heading text-white">Take a Turn</h2>
+                    <p class="text-slate-400 text-sm">Share the work load. Rotate smoothly without attacking or fracturing the pack.</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="smart-card bg-slate-800/70 border border-slate-700/80 rounded-2xl p-6">
+                    <div class="flex items-center space-x-3 mb-4 text-purple-400">
+                        <i class="fa-solid fa-rotate text-xl"></i>
+                        <h3 class="font-bold text-white text-lg">Through-and-Off Rotation</h3>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                        When rotating, the lead rider eases back slightly, allowing the adjacent line to drift gently past before slotting in behind.
+                    </p>
+                    <ul class="text-xs text-slate-400 space-y-2">
+                        <li class="flex items-start"><i class="fa-solid fa-check text-emerald-400 mr-2 mt-0.5"></i> Never surge forward when moving into the wind.</li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-emerald-400 mr-2 mt-0.5"></i> Flick elbow to signal transition.</li>
+                    </ul>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="smart-card bg-slate-800/70 border border-slate-700/80 rounded-2xl p-6">
+                    <div class="flex items-center space-x-3 mb-4 text-purple-400">
+                        <i class="fa-solid fa-heart-pulse text-xl"></i>
+                        <h3 class="font-bold text-white text-lg">Know Your Limits</h3>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                        If you are struggling or tired, sit in at the back of the pack. It is far better to skip a turn than blow up and drop off the group.
+                    </p>
+                    <ul class="text-xs text-slate-400 space-y-2">
+                        <li class="flex items-start"><i class="fa-solid fa-check text-emerald-400 mr-2 mt-0.5"></i> Inform fellow riders if you choose to rest in the draft.</li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-emerald-400 mr-2 mt-0.5"></i> Take shorter 30-second pulls if feeling fatigued.</li>
+                    </ul>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="smart-card bg-slate-800/70 border border-slate-700/80 rounded-2xl p-6">
+                    <div class="flex items-center space-x-3 mb-4 text-purple-400">
+                        <i class="fa-solid fa-flag-checkered text-xl"></i>
+                        <h3 class="font-bold text-white text-lg">No Attacks & Regrouping</h3>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                        Club social rides are non-competitive. Save half-mile sprints for designated segment signs and regroup immediately after hills.
+                    </p>
+                    <ul class="text-xs text-slate-400 space-y-2">
+                        <li class="flex items-start"><i class="fa-solid fa-check text-emerald-400 mr-2 mt-0.5"></i> Wait safely after major climbs for tailenders.</li>
+                        <li class="flex items-start"><i class="fa-solid fa-check text-emerald-400 mr-2 mt-0.5"></i> Ensure no rider gets left stranded behind.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE WIDGET: Quiz / Self-Assessment -->
+        <section id="quiz" class="bg-slate-800/90 border border-slate-700/90 rounded-3xl p-6 lg:p-10 no-print">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-8">
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">Knowledge Check</span>
+                    <h3 class="text-3xl font-extrabold font-heading text-white mt-2">SMART Group Riding Self-Assessment</h3>
+                    <p class="text-slate-400 text-sm mt-1">Test your group riding knowledge with 5 quick scenario questions.</p>
+                </div>
+
+                <!-- Quiz Container -->
+                <div id="quizContainer" class="bg-slate-900 border border-slate-800 p-6 rounded-2xl">
+                    <div id="questionBox" class="space-y-4">
+                        <div class="flex justify-between items-center text-xs text-slate-400 font-mono">
+                            <span id="questionNum">Question 1 of 5</span>
+                            <span id="scoreTracker">Score: 0</span>
+                        </div>
+                        <h4 id="questionText" class="text-lg font-bold text-white">...</h4>
+                        <div id="optionsBox" class="space-y-2.5">
+                            <!-- Options injected dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Result Box -->
+                    <div id="resultBox" class="hidden text-center py-6 space-y-4">
+                        <div class="w-16 h-16 bg-sky-500/10 border border-sky-500/30 rounded-full flex items-center justify-center mx-auto text-sky-400 text-3xl">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <h4 class="text-2xl font-bold text-white font-heading">Quiz Completed!</h4>
+                        <p id="finalScoreText" class="text-slate-300 text-sm">You scored 5 out of 5!</p>
+                        <button onclick="resetQuiz()" class="bg-sky-500 hover:bg-sky-600 text-white font-bold px-6 py-2.5 rounded-xl text-xs uppercase tracking-wider transition">Try Again</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRINTABLE CHEATSHEET VIEW (Visible in Print & On-Screen Summary) -->
+        <section class="border-t border-slate-800 pt-12">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h3 class="text-2xl font-bold font-heading text-white">Club Member Pocket Cheatsheet</h3>
+                    <p class="text-slate-400 text-sm">Quick reference summary for easy offline printing.</p>
+                </div>
+                <button onclick="window.print()" class="no-print bg-slate-800 hover:bg-slate-700 text-sky-400 text-xs font-semibold px-4 py-2 rounded-xl border border-slate-700 transition">
+                    <i class="fa-solid fa-print mr-1.5"></i> Print Summary Card
+                </button>
+            </div>
+
+            <div class="bg-slate-800/40 border border-slate-700/60 rounded-2xl p-6 grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                <div class="bg-slate-900/80 p-4 rounded-xl border border-rose-500/20">
+                    <span class="text-xl font-black text-rose-500 font-heading block">S</span>
+                    <h4 class="font-bold text-white text-sm mb-1">Smooth & Steady</h4>
+                    <p class="text-[11px] text-slate-300 leading-snug">Consistent pace. Call "Standing!" before pedaling up. Ease over climb crests.</p>
+                </div>
+                <div class="bg-slate-900/80 p-4 rounded-xl border border-amber-500/20">
+                    <span class="text-xl font-black text-amber-500 font-heading block">M</span>
+                    <h4 class="font-bold text-white text-sm mb-1">Maintain Position</h4>
+                    <p class="text-[11px] text-slate-300 leading-snug">0.5m minimum wheel gap. Never overlap front wheels. Stay handlebar-to-handlebar.</p>
+                </div>
+                <div class="bg-slate-900/80 p-4 rounded-xl border border-emerald-500/20">
+                    <span class="text-xl font-black text-emerald-500 font-heading block">A</span>
+                    <h4 class="font-bold text-white text-sm mb-1">Awareness</h4>
+                    <p class="text-[11px] text-slate-300 leading-snug">Look 3-5 riders ahead. Check junctions independently. Double gap on wet roads.</p>
+                </div>
+                <div class="bg-slate-900/80 p-4 rounded-xl border border-sky-500/20">
+                    <span class="text-xl font-black text-sky-400 font-heading block">R</span>
+                    <h4 class="font-bold text-white text-sm mb-1">Relay Signals</h4>
+                    <p class="text-[11px] text-slate-300 leading-snug">Point at hazards. Call "Car Back", "Single Out", "Slowing". Repeat calls backward.</p>
+                </div>
+                <div class="bg-slate-900/80 p-4 rounded-xl border border-purple-500/20">
+                    <span class="text-xl font-black text-purple-400 font-heading block">T</span>
+                    <h4 class="font-bold text-white text-sm mb-1">Take a Turn</h4>
+                    <p class="text-[11px] text-slate-300 leading-snug">Smooth through-and-off rotations. Sit in if tired. Regroup at top of climbs.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-800 text-slate-400 py-10 no-print">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs space-y-3">
+            <div class="flex justify-center items-center space-x-2 text-white font-bold font-heading text-sm">
+                <i class="fa-solid fa-person-biking text-sky-400"></i>
+                <span>CAMBRIDGE CYCLING CLUB</span>
+            </div>
+            <p>© 2026 Cambridge Cycling Club. Prepared for recreational and racing cyclists.</p>
+            <p class="text-slate-500">Always wear an approved helmet and obey local road traffic regulations.</p>
+        </div>
+    </footer>
+
+    <script>
+        /* -------------------------------------------------------------
+           1. Vocal Call Speech Synthesizer (Web Speech API)
+           ------------------------------------------------------------- */
+        function playCall(phrase) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel(); // stop active audio
+                const utterance = new SpeechSynthesisUtterance(phrase);
+                utterance.rate = 1.0;
+                utterance.pitch = 1.1;
+                utterance.volume = 1.0;
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Audio sample: " + phrase);
+            }
+        }
+
+        /* -------------------------------------------------------------
+           2. Search Filter Logic
+           ------------------------------------------------------------- */
+        function filterGuidelines() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.smart-card');
+
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if (text.includes(query)) {
+                    card.style.display = 'block';
+                    card.classList.remove('opacity-20');
+                } else {
+                    card.classList.add('opacity-20');
+                }
+            });
+        }
+
+        /* -------------------------------------------------------------
+           3. Canvas Interactive Simulator Engine
+           ------------------------------------------------------------- */
+        const canvas = document.getElementById('pacelineCanvas');
+        const ctx = canvas.getContext('2d');
+        let simMode = 'safe'; // 'safe', 'overlap', 'single'
+        let animationFrameId;
+        let offset = 0;
+
+        function resizeCanvas() {
+            if (!canvas.parentElement) return;
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function setSimMode(mode) {
+            simMode = mode;
+            document.querySelectorAll('#simulator button').forEach(btn => {
+                btn.className = "px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-700 text-slate-300 hover:bg-slate-600 transition";
+            });
+            const activeBtn = document.getElementById('btn-mode-' + mode);
+            if (activeBtn) {
+                activeBtn.className = "px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-sky-500 text-white shadow-lg transition";
+            }
+
+            const statusText = document.getElementById('simStatusText');
+            if (mode === 'safe') {
+                statusText.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-400 mr-2"></i> Standard two-abreast format. Maintaining safe 1-wheel distance.';
+            } else if (mode === 'overlap') {
+                statusText.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-rose-500 mr-2"></i> DANGER: Front wheel overlaps rear wheel of lead rider. High crash risk!';
+            } else if (mode === 'single') {
+                statusText.innerHTML = '<i class="fa-solid fa-circle-info text-sky-400 mr-2"></i> Single file line format for narrow roads or heavy oncoming traffic.';
+            }
+        }
+
+        function drawCyclist(x, y, color, label, isOverlap) {
+            // Bike frame body
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.roundRect(x - 6, y - 22, 12, 44, 6);
+            ctx.fill();
+
+            // Wheels (Front & Rear)
+            ctx.fillStyle = isOverlap ? '#ef4444' : '#38bdf8';
+            ctx.fillRect(x - 2, y - 32, 4, 12); // Front
+            ctx.fillRect(x - 2, y + 20, 4, 12); // Rear
+
+            // Handlebars
+            ctx.fillStyle = '#94a3b8';
+            ctx.fillRect(x - 12, y - 18, 24, 3);
+
+            // Label
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '10px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(label, x, y + 4);
+        }
+
+        function drawRoad() {
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Road borders
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(50, 0); ctx.lineTo(50, canvas.height);
+            ctx.moveTo(canvas.width - 50, 0); ctx.lineTo(canvas.width - 50, canvas.height);
+            ctx.stroke();
+
+            // Center dashes
+            ctx.strokeStyle = '#1e293b';
+            ctx.setLineDash([20, 20]);
+            ctx.lineDashOffset = -offset;
+            ctx.beginPath();
+            ctx.moveTo(canvas.width / 2, 0);
+            ctx.lineTo(canvas.width / 2, canvas.height);
+            ctx.stroke();
+            ctx.setLineDash([]);
+        }
+
+        function animateSimulator() {
+            offset = (offset + 2) % 40;
+            drawRoad();
+
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+
+            if (simMode === 'safe') {
+                // Pair 1 (Front)
+                drawCyclist(centerX - 35, centerY - 60, '#0284c7', 'Lead L', false);
+                drawCyclist(centerX + 35, centerY - 60, '#0284c7', 'Lead R', false);
+
+                // Pair 2 (Rear)
+                drawCyclist(centerX - 35, centerY + 60, '#0f766e', 'Rider 3', false);
+                drawCyclist(centerX + 35, centerY + 60, '#0f766e', 'Rider 4', false);
+
+                // Safe Gap Lines
+                ctx.strokeStyle = '#10b981';
+                ctx.lineWidth = 1;
+                ctx.setLineDash([4, 4]);
+                ctx.beginPath();
+                ctx.moveTo(centerX - 35, centerY - 20); ctx.lineTo(centerX - 35, centerY + 20);
+                ctx.moveTo(centerX + 35, centerY - 20); ctx.lineTo(centerX + 35, centerY + 20);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+            } else if (simMode === 'overlap') {
+                // Lead Rider
+                drawCyclist(centerX - 20, centerY - 50, '#0284c7', 'Lead', false);
+
+                // Trailing Rider Overlapping
+                drawCyclist(centerX + 10, centerY - 20, '#e11d48', 'Overlap!', true);
+
+                // Danger Circle Highlight
+                ctx.strokeStyle = '#ef4444';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(centerX + 10, centerY - 45, 25, 0, Math.PI * 2);
+                ctx.stroke();
+
+                ctx.fillStyle = '#ef4444';
+                ctx.font = 'bold 11px Inter, sans-serif';
+                ctx.fillText('TOUCH ZONE', centerX + 80, centerY - 45);
+
+            } else if (simMode === 'single') {
+                drawCyclist(centerX, centerY - 90, '#0284c7', 'Rider 1', false);
+                drawCyclist(centerX, centerY - 10, '#0f766e', 'Rider 2', false);
+                drawCyclist(centerX, centerY + 70, '#0f766e', 'Rider 3', false);
+            }
+
+            animationFrameId = requestAnimationFrame(animateSimulator);
+        }
+        animateSimulator();
+
+        /* -------------------------------------------------------------
+           4. Interactive Quiz Engine
+           ------------------------------------------------------------- */
+        const quizData = [
+            {
+                q: "What should you do before standing up out of the saddle on a hill?",
+                options: [
+                    "Brake sharply to get momentum.",
+                    "Call 'Standing!' or pat your lower back so the rider behind expects your bike to drop back slightly.",
+                    "Sprint forward suddenly.",
+                    "Swerve to the side of the road."
+                ],
+                correct: 1
+            },
+            {
+                q: "What is 'wheel overlapping' and why is it dangerous?",
+                options: [
+                    "When wheels are inflated to different pressures.",
+                    "When your front wheel overlaps the rear wheel of the rider ahead, risking a crash if they swerve.",
+                    "When two riders pedal in the same gear.",
+                    "When you ride side-by-side on a bike path."
+                ],
+                correct: 1
+            },
+            {
+                q: "When approaching a roundabout, who is responsible for checking if it's clear?",
+                options: [
+                    "Only the ride leader at the front.",
+                    "Only the back marker.",
+                    "Every individual rider must perform their own visual safety check.",
+                    "Nobody, group riders have right of way."
+                ],
+                correct: 2
+            },
+            {
+                q: "What does calling 'CAR BACK' mean?",
+                options: [
+                    "A car is parked on the left.",
+                    "A vehicle is approaching the group from behind.",
+                    "You want to reverse your bicycle.",
+                    "There is a car coming from an oncoming side road."
+                ],
+                correct: 1
+            },
+            {
+                q: "If you feel fatigued during a long group ride, what is the best SMART practice?",
+                options: [
+                    "Attack the group to finish faster.",
+                    "Inform fellow riders and sit in at the rear of the pack without taking turns at the front.",
+                    "Stop in the middle of the road immediately.",
+                    "Push hard on the front until you drop."
+                ],
+                correct: 1
+            }
+        ];
+
+        let currentQ = 0;
+        let score = 0;
+
+        function loadQuestion() {
+            const q = quizData[currentQ];
+            document.getElementById('questionNum').innerText = `Question ${currentQ + 1} of ${quizData.length}`;
+            document.getElementById('scoreTracker').innerText = `Score: ${score}`;
+            document.getElementById('questionText').innerText = q.q;
+
+            const optionsBox = document.getElementById('optionsBox');
+            optionsBox.innerHTML = '';
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left bg-slate-800 hover:bg-slate-700/80 border border-slate-700/80 p-3.5 rounded-xl text-xs font-medium text-slate-200 transition flex items-center justify-between";
+                btn.innerHTML = `<span>${opt}</span> <i class="fa-regular fa-circle text-slate-500"></i>`;
+                btn.onclick = () => answerQuestion(idx);
+                optionsBox.appendChild(btn);
+            });
+        }
+
+        function answerQuestion(idx) {
+            if (idx === quizData[currentQ].correct) {
+                score++;
+            }
+            currentQ++;
+            if (currentQ < quizData.length) {
+                loadQuestion();
+            } else {
+                showQuizResults();
+            }
+        }
+
+        function showQuizResults() {
+            document.getElementById('questionBox').classList.add('hidden');
+            document.getElementById('resultBox').classList.remove('hidden');
+            document.getElementById('finalScoreText').innerText = `You scored ${score} out of ${quizData.length}! ${score === 5 ? 'Perfect score—you are a SMART Group Riding expert!' : 'Good effort! Review the guidelines to brush up.'}`;
+        }
+
+        function resetQuiz() {
+            currentQ = 0;
+            score = 0;
+            document.getElementById('resultBox').classList.add('hidden');
+            document.getElementById('questionBox').classList.remove('hidden');
+            loadQuestion();
+        }
+
+        // Initialize Quiz
+        loadQuestion();
+    </script>
+</body>
+</html>
