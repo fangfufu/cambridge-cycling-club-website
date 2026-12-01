@@ -1,0 +1,63 @@
+name: Deploy to FTP server
+
+on:
+  workflow_dispatch:
+    branches:
+      - master   # restricts the branch dropdown to master only
+    inputs:
+      remote_dir:
+        description: "Remote directory on the FTP server"
+        required: true
+        default: "/public_html"   # TODO: change to the real server path before first run
+
+concurrency:
+  group: "ftp-deploy"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true   # *.mp4 videos are LFS-tracked
+
+      - name: Install lftp
+        run: sudo apt-get update -y && sudo apt-get install -y lftp
+
+      - name: Validate remote_dir
+        id: validate
+        env:
+          REMOTE_DIR: ${{ github.event.inputs.remote_dir }}
+        run: |
+          REMOTE_DIR="${REMOTE_DIR//[[:space:]]/}"
+          while [[ "$REMOTE_DIR" == */ ]]; do REMOTE_DIR="${REMOTE_DIR%/}"; done
+          if [[ -z "$REMOTE_DIR" ]]; then
+            echo "remote_dir must be a non-empty subdirectory of the FTP account, not the root ('/')"
+            exit 1
+          fi
+          echo "remote_dir=$REMOTE_DIR" >> "$GITHUB_OUTPUT"
+
+      - name: Upload to FTP
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_PORT: ${{ secrets.FTP_PORT }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          REMOTE_DIR: ${{ steps.validate.outputs.remote_dir }}
+        run: |
+          : "${FTP_HOST:?FTP_HOST secret is not set}"
+          : "${FTP_USER:?FTP_USER secret is not set}"
+          : "${FTP_PASSWORD:?FTP_PASSWORD secret is not set}"
+          PORT="${FTP_PORT:-21}"
+          lftp <<EOF
+          set ftp:ssl-allow no
+          set ftp:login "$FTP_USER"
+          set ftp:password "$FTP_PASSWORD"
+          set net:timeout 120
+          set net:retries 3
+          open ftp://$FTP_HOST:$PORT
+          mirror -R --delete --ignore-time --parallel=4 --max-errors=10 public_html $REMOTE_DIR
+          bye
+          EOF
