@@ -7,6 +7,12 @@ on:
     paths:
       - "public_html/**"
   workflow_dispatch:
+    inputs:
+      branch:
+        description: "Repository branch to deploy"
+        required: true
+        default: "master"
+        type: string
 
 permissions:
   contents: read
@@ -27,6 +33,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.inputs.branch || github.ref }}
           lfs: true
 
       - name: Setup Pages
