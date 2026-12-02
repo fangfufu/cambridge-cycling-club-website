@@ -1302,3 +1302,137 @@ body.flex,
   transform: translateY(-1px);
 }
 
+/* ==========================================================================
+   Client-Side Blog Feed
+   ========================================================================== */
+
+.blog-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.blog-post-header {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.blog-post-title {
+  font-size: 1.35rem;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.blog-post-title a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.blog-post-title a:hover {
+  color: var(--accent);
+}
+
+.blog-post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.blog-post-meta i {
+  margin-right: 0.25rem;
+  color: var(--accent);
+}
+
+.blog-post-content {
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+
+.blog-post-content p {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.blog-post-content p:last-child {
+  margin-bottom: 0;
+}
+
+.blog-post-content img {
+  max-width: 100% !important;
+  height: auto !important;
+  border-radius: var(--radius-md);
+  margin: 0.75rem auto;
+  display: block;
+}
+
+.blog-post-content .separator {
+  margin: 1rem 0;
+}
+
+.blog-post-content iframe,
+.blog-post-content video,
+.blog-post-content table {
+  max-width: 100% !important;
+}
+
+.blog-post-content table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.blog-post-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.blog-post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.blog-post-permalink {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  margin-left: auto;
+}
+
+.blog-post-permalink:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+.blog-feed-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.blog-feed-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.blog-feed-status {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+
