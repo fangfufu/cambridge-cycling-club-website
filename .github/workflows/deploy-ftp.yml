@@ -75,13 +75,15 @@ jobs:
             exit 1
           fi
 
-          lftp <<EOF
+          FTP_USER_ESC="${FTP_USER//\\/\\\\}"
+          FTP_USER_ESC="${FTP_USER_ESC//\"/\\\"}"
+
+          LFTP_PASSWORD="$FTP_PASSWORD" lftp <<EOF
+          set cmd:fail-exit yes
           set ftp:ssl-allow no
-          set ftp:login "$FTP_USER"
-          set ftp:password "$FTP_PASSWORD"
           set net:timeout 120
-          set net:retries 3
-          open ftp://$FTP_HOST:$PORT
+          set net:max-retries 3
+          open --user "$FTP_USER_ESC" --env-password "ftp://$FTP_HOST:$PORT"
           $WIPE_CMD
           mirror -R --delete --ignore-time --parallel=4 --max-errors=10 public_html $REMOTE_DIR
           bye
