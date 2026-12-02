@@ -1,0 +1,5 @@
+# External sites that block automated link checkers (403 Forbidden / HTTP/2 errors)
+^https?://(www\.)?britishcycling\.org\.uk/
+^https?://(www\.)?kalas\.co\.uk/
+^https?://w3w\.co/
+^https?://(www\.)?youtube\.com/
