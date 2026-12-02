@@ -1,6 +1,9 @@
 name: Deploy to FTP server
 
 on:
+  push:
+    branches:
+      - current
   workflow_dispatch:
     inputs:
       branch:
@@ -28,7 +31,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.inputs.branch }}
+          ref: ${{ github.event.inputs.branch || github.ref }}
           lfs: true   # *.mp4 videos are LFS-tracked
 
       - name: Install lftp
@@ -41,7 +44,7 @@ jobs:
           FTP_USER: ${{ secrets.FTP_USER }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           REMOTE_DIR: public_html
-          MODE: ${{ github.event.inputs.mode }}
+          MODE: ${{ github.event.inputs.mode || 'mirror' }}
         run: |
           : "${FTP_HOST:?FTP_HOST secret is not set}"
           : "${FTP_USER:?FTP_USER secret is not set}"
