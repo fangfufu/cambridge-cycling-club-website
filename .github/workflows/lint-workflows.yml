@@ -1,0 +1,38 @@
+name: Lint Workflows
+
+on:
+  push:
+    branches:
+      - current
+    paths:
+      - ".github/workflows/**"
+  pull_request:
+    branches:
+      - current
+    paths:
+      - ".github/workflows/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: actionlint & zizmor
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Run actionlint
+        run: |
+          bash <(curl -fsSL https://raw.githubusercontent.com/rhysd/actionlint/main/scripts/download-actionlint.bash)
+          ./actionlint
+
+      - name: Run zizmor
+        uses: zizmorcore/zizmor-action@v0.8.0
+        with:
+          # Set to true (and grant security-events: write) if using GitHub Code Scanning SARIF upload
+          advanced-security: false
