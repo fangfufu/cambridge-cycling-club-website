@@ -56,7 +56,7 @@ jobs:
           WIPE_CMD=""
           if [[ "$MODE" == "overwrite" ]]; then
             EMPTY="$(mktemp -d)"
-            WIPE_CMD="mirror -R --delete $EMPTY $REMOTE_DIR"
+            WIPE_CMD="mirror -R --delete --verbose=1 $EMPTY $REMOTE_DIR"
           elif [[ "$MODE" != "mirror" ]]; then
             echo "unknown mode '$MODE' (expected 'mirror' or 'overwrite')" >&2
             exit 1
@@ -72,6 +72,6 @@ jobs:
           set net:max-retries 3
           open --user "$FTP_USER_ESC" --env-password "ftp://$FTP_HOST:$PORT"
           $WIPE_CMD
-          mirror -R --delete --ignore-time --parallel=4 --max-errors=10 public_html $REMOTE_DIR
+          mirror -R --delete --ignore-time --parallel=4 --max-errors=10 --verbose=3 public_html $REMOTE_DIR
           bye
           EOF
