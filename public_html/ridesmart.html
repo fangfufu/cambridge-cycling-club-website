@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ride Smart | Cambridge Cycling Club</title>
-  <meta name="description" content="Ride Smart - safety and responsible riding guidance for Cambridge Cycling Club members.">
-  <meta name="keywords" content="cycling, biking, time trials, racing, touring, audax, club runs">
+  <meta name="description" content="S.M.A.R.T. & Safe Group Riding Guide — safety, hand signals, vocal calls, and pack etiquette for Cambridge Cycling Club rides.">
+  <meta name="keywords" content="ride smart, group riding, cycling etiquette, hand signals, Cambridge Cycling Club, club runs">
 
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="stylesheet" href="camcc-modern.css">
@@ -15,6 +15,486 @@
 
   <script src="w3.js"></script>
   <script src="hamburger.js"></script>
+
+  <style>
+    /* Page-specific styles for S.M.A.R.T. Group Riding Guide */
+    .smart-hero {
+      background: linear-gradient(135deg, #091224 0%, #1e293b 100%);
+      color: #fff;
+      padding: 3rem 1.25rem 2.75rem;
+      text-align: center;
+    }
+
+    .smart-hero-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .smart-hero h1 {
+      color: #fff;
+      font-size: 2.4rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .smart-hero-sub {
+      color: #cbd5e1;
+      font-size: 1.1rem;
+      max-width: 720px;
+      margin: 0 auto 2rem;
+      line-height: 1.65;
+    }
+
+    .smart-jump-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.85rem;
+      text-align: left;
+    }
+
+    .smart-jump-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      color: #fff;
+      transition: transform var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+      display: block;
+    }
+
+    .smart-jump-card:hover {
+      transform: translateY(-2px);
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .smart-jump-letter {
+      font-family: var(--font-heading);
+      font-size: 1.75rem;
+      font-weight: 800;
+      line-height: 1;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .smart-jump-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: block;
+    }
+
+    .smart-jump-desc {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      display: block;
+      margin-top: 0.2rem;
+    }
+
+    /* Toolbar: Search + Quick Links + Print */
+    .smart-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 2.5rem;
+    }
+
+    .smart-search {
+      position: relative;
+      flex: 1 1 260px;
+      max-width: 340px;
+    }
+
+    .smart-search i {
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .smart-search input {
+      width: 100%;
+      padding: 0.55rem 0.9rem 0.55rem 2.3rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-full);
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      color: var(--text-main);
+      background: var(--bg-surface-subtle);
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .smart-search input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+      background: var(--bg-surface);
+    }
+
+    .smart-quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .smart-pill {
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-full);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-surface-alt);
+      transition: background var(--transition-fast), color var(--transition-fast);
+    }
+
+    .smart-pill:hover {
+      background: var(--accent-light);
+      color: var(--accent-hover);
+      text-decoration: none;
+    }
+
+    /* Section Headers */
+    .smart-section {
+      margin-bottom: 3.5rem;
+      scroll-margin-top: 90px;
+    }
+
+    .smart-section-head {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .smart-letter-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-size: 1.75rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .smart-letter-s { background: var(--racing-red-light); color: var(--racing-red); border: 1px solid rgba(225, 29, 72, 0.25); }
+    .smart-letter-m { background: #fef3c7; color: #b45309; border: 1px solid rgba(217, 119, 6, 0.25); }
+    .smart-letter-a { background: #d1fae5; color: #047857; border: 1px solid rgba(16, 185, 129, 0.25); }
+    .smart-letter-r { background: var(--accent-light); color: var(--accent-hover); border: 1px solid rgba(2, 132, 199, 0.25); }
+    .smart-letter-t { background: #ede9fe; color: #6d28d9; border: 1px solid rgba(124, 58, 237, 0.25); }
+
+    .smart-section-head h2 {
+      margin: 0;
+      font-size: 1.75rem;
+    }
+
+    .smart-section-head p {
+      margin: 0.2rem 0 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Cards & Checklists */
+    .smart-card {
+      transition: transform var(--transition-base), box-shadow var(--transition-base), opacity var(--transition-fast);
+    }
+
+    .smart-card.is-dimmed {
+      opacity: 0.25;
+    }
+
+    .smart-card-title {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .smart-card-title i {
+      font-size: 1.2rem;
+    }
+
+    .smart-card-title h3 {
+      margin: 0;
+      font-size: 1.12rem;
+    }
+
+    .smart-checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0.85rem 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .smart-checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .smart-checklist li i {
+      margin-top: 0.2rem;
+      flex-shrink: 0;
+    }
+
+    .smart-rule-callout {
+      margin-top: 0.85rem;
+      padding: 0.75rem 0.9rem;
+      background: #fffbeb;
+      border-left: 4px solid #d97706;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.85rem;
+      color: #78350f;
+    }
+
+    /* Hand Signals & Vocal Calls */
+    .signal-icon-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--accent-light);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      margin: 0 auto 0.75rem;
+    }
+
+    .vocal-call-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .vocal-call-btn:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .vocal-call-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    .vocal-call-btn h4 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .vocal-call-btn p {
+      margin: 0.2rem 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .vocal-speaker {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-alt);
+      color: var(--primary-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background var(--transition-fast), color var(--transition-fast);
+    }
+
+    .vocal-call-btn:hover .vocal-speaker {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Simulator */
+    .sim-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .sim-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 320px;
+      background: #0f172a;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    #pacelineCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .sim-status-bar {
+      margin-top: 0.85rem;
+      padding: 0.7rem 1rem;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    /* Quiz */
+    .quiz-box {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+
+    .quiz-option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-surface-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transition: border-color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .quiz-option-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-light);
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    /* Pocket Cheatsheet */
+    .cheatsheet-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1rem;
+    }
+
+    .cheatsheet-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+
+    .cheatsheet-item h4 {
+      margin: 0.25rem 0 0.4rem;
+      font-size: 0.95rem;
+    }
+
+    .cheatsheet-item p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    @media (max-width: 960px) {
+      .smart-jump-grid,
+      .cheatsheet-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .smart-jump-grid,
+      .cheatsheet-grid {
+        grid-template-columns: 1fr;
+      }
+      .smart-hero h1 {
+        font-size: 1.85rem;
+      }
+    }
+
+    @media print {
+      .site-header,
+      .site-footer,
+      .smart-hero,
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #fff !important;
+      }
+      .card,
+      .cheatsheet-item {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -25,7 +505,7 @@
         <img src="images/logo-crest.png" alt="Cambridge Cycling Club Crest" class="brand-crest" width="52" height="44">
         <div class="brand-text">
           <span class="brand-name">CAMBRIDGE <span>CYCLING CLUB</span></span>
-          <span class="brand-tagline">Town &amp; County C.C. &bull; Est. 1880</span>
+          <span class="brand-tagline">Town &amp; County C.C. &bull; Est. 1901</span>
         </div>
       </a>
 
@@ -34,16 +514,522 @@
     </div>
   </header>
 
-  <!-- Page Header -->
-  <section class="page-header">
-    <div class="page-header-inner">
-      <h1>Ride Smart</h1>
+  <!-- Hero Banner -->
+  <section class="smart-hero">
+    <div class="smart-hero-inner">
+      <span class="badge" style="background: rgba(56, 189, 248, 0.2); color: #38bdf8; margin-bottom: 0.75rem;">
+        <i class="fa fa-shield" style="margin-right: 0.35rem;"></i> Club Standard Practice Guide
+      </span>
+      <h1>Mastering the S.M.A.R.T. Group Ride</h1>
+      <p class="smart-hero-sub">
+        Riding in a pack is faster, easier, and more enjoyable&mdash;provided everyone acts predictably. Explore our group riding guide for Cambridge Cycling Club runs.
+      </p>
+
+      <div class="smart-jump-grid">
+        <a href="#section-s" class="smart-jump-card">
+          <span class="smart-jump-letter" style="color: #fb7185;">S</span>
+          <span class="smart-jump-title">Smooth &amp; Steady</span>
+          <span class="smart-jump-desc">Pacing &amp; predictable movement</span>
+        </a>
+        <a href="#section-m" class="smart-jump-card">
+          <span class="smart-jump-letter" style="color: #fbbf24;">M</span>
+          <span class="smart-jump-title">Maintain Position</span>
+          <span class="smart-jump-desc">Wheel distance &amp; tight lines</span>
+        </a>
+        <a href="#section-a" class="smart-jump-card">
+          <span class="smart-jump-letter" style="color: #34d399;">A</span>
+          <span class="smart-jump-title">Awareness</span>
+          <span class="smart-jump-desc">Scanning &amp; hazard anticipation</span>
+        </a>
+        <a href="#section-r" class="smart-jump-card">
+          <span class="smart-jump-letter" style="color: #38bdf8;">R</span>
+          <span class="smart-jump-title">Relay Signals</span>
+          <span class="smart-jump-desc">Hand signals &amp; vocal calls</span>
+        </a>
+        <a href="#section-t" class="smart-jump-card">
+          <span class="smart-jump-letter" style="color: #a78bfa;">T</span>
+          <span class="smart-jump-title">Take a Turn</span>
+          <span class="smart-jump-desc">Rotation &amp; pull etiquette</span>
+        </a>
+      </div>
     </div>
   </section>
 
   <!-- Main Content -->
   <main class="site-main">
-    <iframe src="ridesmartext.html" style="border: 0; width: 100%; height: 880px; display: block;" title="Ride Smart"></iframe>
+
+    <!-- Filter & Quick Jump Toolbar -->
+    <div class="smart-toolbar no-print">
+      <div class="smart-search">
+        <i class="fa fa-search"></i>
+        <input type="text" id="searchInput" onkeyup="filterGuidelines()" placeholder="Filter keywords (e.g., hills, potholes)...">
+      </div>
+      <div class="smart-quick-links">
+        <a href="#section-s" class="smart-pill">S</a>
+        <a href="#section-m" class="smart-pill">M</a>
+        <a href="#section-a" class="smart-pill">A</a>
+        <a href="#section-r" class="smart-pill">R</a>
+        <a href="#section-t" class="smart-pill">T</a>
+        <a href="#simulator" class="smart-pill"><i class="fa fa-compass"></i> Simulator</a>
+        <a href="#quiz" class="smart-pill"><i class="fa fa-question-circle"></i> Quiz</a>
+        <button type="button" onclick="window.print()" class="btn btn-outline btn-sm">
+          <i class="fa fa-print"></i> Print / PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- SECTION: S - Smooth & Steady -->
+    <section id="section-s" class="smart-section">
+      <div class="smart-section-head">
+        <div class="smart-letter-badge smart-letter-s">S</div>
+        <div>
+          <h2>Smooth &amp; Steady</h2>
+          <p>Eliminate abrupt changes in speed and trajectory to maintain safety.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card smart-card">
+          <div class="card-body">
+            <div class="smart-card-title">
+              <i class="fa fa-tachometer" style="color: var(--racing-red);"></i>
+              <h3>Consistent Power &amp; Speed</h3>
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              Avoid sudden surges or braking on the flat. When taking a turn at the front, do not accelerate&mdash;match the existing pace of the group.
+            </p>
+            <ul class="smart-checklist">
+              <li><i class="fa fa-check" style="color: var(--cam-green);"></i> Keep cadence steady across rolling terrain.</li>
+              <li><i class="fa fa-check" style="color: var(--cam-green);"></i> Ease gently off the pedals if a gap opens rather than braking hard.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card smart-card">
+          <div class="card-body">
+            <div class="smart-card-title">
+              <i class="fa fa-area-chart" style="color: var(--racing-red);"></i>
+              <h3>Standing Out of the Saddle</h3>
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              When rising to pedal on climbs, momentum briefly drops, causing your rear wheel to &ldquo;kick back&rdquo; into the rider behind.
+            </p>
+            <ul class="smart-checklist">
+              <li><i class="fa fa-exclamation-triangle" style="color: #d97706;"></i> Call &ldquo;Standing!&rdquo; or pat your lower back before getting up.</li>
+              <li><i class="fa fa-check" style="color: var(--cam-green);"></i> Maintain soft pressure on pedals during the transition.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card smart-card">
+          <div class="card-body">
+            <div class="smart-card-title">
+              <i class="fa fa-line-chart" style="color: var(--racing-red);"></i>
+              <h3>Pacing Climbs Smoothly</h3>
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              Ride at a pace suited to the group when leading up hills. Pushing too hard on gradients fractures the group quickly.
+            </p>
+            <ul class="smart-checklist">
+              <li><i class="fa fa-check" style="color: var(--cam-green);"></i> Ease back slightly at the crest so trailing riders can reconnect.</li>
+              <li><i class="fa fa-check" style="color: var(--cam-green);"></i> Don&rsquo;t accelerate immediately over the top of the rise.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: M - Maintain Position -->
+    <section id="section-m" class="smart-section">
+      <div class="smart-section-head">
+        <div class="smart-letter-badge smart-letter-m">M</div>
+        <div>
+          <h2>Maintain Position &amp; Stay Tight</h2>
+          <p>Tight line discipline creates aerodynamic efficiency and prevents overlapping crashes.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card smart-card">
+          <div class="card-body">
+            <div class="smart-card-title">
+              <i class="fa fa-ban" style="color: #d97706;"></i>
+              <h3>Never Overlap Wheels</h3>
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              Overlapping your front wheel with the rear wheel of the rider ahead is the #1 cause of group crashes.
+            </p>
+            <div class="smart-rule-callout">
+              <strong>Rule:</strong> If the rider ahead swerves to avoid a pothole and touches your front wheel, you will fall. Keep your front wheel at least 0.5m behind.
+            </div>
+          </div>
+        </div>
+
+        <div class="card smart-card">
+          <div class="card-body">
+            <div class="smart-card-title">
+              <i class="fa fa-exchange" style="color: #d97706;"></i>
+              <h3>Avoid Half-Wheeling</h3>
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              Half-wheeling occurs when a front rider constantly pushes half a wheel ahead of their partner, forcing an inadvertent escalation in pace.
+            </p>
+            <ul class="smart-checklist">
+              <li><i class="fa fa-check" style="color: var(--cam-green);"></i> Keep handlebars aligned with your riding partner.</li>
+              <li><i class="fa fa-check" style="color: var(--cam-green);"></i> Communicate if your partner is creeping ahead.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card smart-card">
+          <div class="card-body">
+            <div class="smart-card-title">
+              <i class="fa fa-users" style="color: #d97706;"></i>
+              <h3>Two-Abreast Etiquette</h3>
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              Ride two abreast on clear roads to keep the group compact. Single out only when traffic conditions or narrow roads dictate.
+            </p>
+            <ul class="smart-checklist">
+              <li><i class="fa fa-check" style="color: var(--cam-green);"></i> Ride handlebar-to-handlebar (approx. 0.5m apart).</li>
+              <li><i class="fa fa-check" style="color: var(--cam-green);"></i> Do not linger in the middle (&ldquo;three-wide&rdquo;).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE WIDGET: Paceline & Position Simulator -->
+    <section id="simulator" class="smart-section no-print">
+      <div class="card">
+        <div class="card-body">
+          <div class="sim-header">
+            <div>
+              <span class="badge badge-blue" style="margin-bottom: 0.35rem;">Interactive Visualiser</span>
+              <h3 style="margin: 0.25rem 0 0.25rem;">Group Position &amp; Formation Simulator</h3>
+              <p style="margin: 0; color: var(--text-muted); font-size: 0.9rem;">
+                Visualise wheel spacing, 2-by-2 paceline alignment, and the hazard zone of wheel overlap.
+              </p>
+            </div>
+            <div class="sim-controls">
+              <button type="button" onclick="setSimMode('safe')" id="btn-mode-safe" class="btn btn-primary btn-sm">Safe 2-Abreast</button>
+              <button type="button" onclick="setSimMode('overlap')" id="btn-mode-overlap" class="btn btn-outline btn-sm">Danger: Wheel Overlap</button>
+              <button type="button" onclick="setSimMode('single')" id="btn-mode-single" class="btn btn-outline btn-sm">Single File</button>
+            </div>
+          </div>
+
+          <div class="sim-canvas-wrap">
+            <canvas id="pacelineCanvas"></canvas>
+          </div>
+
+          <div class="sim-status-bar">
+            <span id="simStatusText"><i class="fa fa-check-circle" style="color: var(--cam-green); margin-right: 0.4rem;"></i> Standard two-abreast format. Maintaining safe 1-wheel gap.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: A - Awareness -->
+    <section id="section-a" class="smart-section">
+      <div class="smart-section-head">
+        <div class="smart-letter-badge smart-letter-a">A</div>
+        <div>
+          <h2>Awareness</h2>
+          <p>Look beyond the tyre in front of you. Anticipate hazards and road conditions early.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card smart-card">
+          <div class="card-body">
+            <div class="smart-card-title">
+              <i class="fa fa-eye" style="color: var(--cam-green);"></i>
+              <h3>Look Past the Wheel Ahead</h3>
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              Never stare fixedly at the rear wheel directly in front. Scan 3&ndash;5 riders ahead through shoulders and helmets to spot upcoming obstacles.
+            </p>
+            <ul class="smart-checklist">
+              <li><i class="fa fa-check" style="color: var(--cam-green);"></i> Read brake lights and body language up the line.</li>
+              <li><i class="fa fa-check" style="color: var(--cam-green);"></i> Maintain peripheral awareness of road edges.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card smart-card">
+          <div class="card-body">
+            <div class="smart-card-title">
+              <i class="fa fa-map-signs" style="color: var(--cam-green);"></i>
+              <h3>Roundabouts &amp; Junctions</h3>
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              Each individual rider is responsible for confirming junctions are clear. Do not blindly follow the wheel ahead into an intersection.
+            </p>
+            <ul class="smart-checklist">
+              <li><i class="fa fa-check" style="color: var(--cam-green);"></i> Call &ldquo;Clear&rdquo; or &ldquo;Car Coming&rdquo; clearly to assist behind.</li>
+              <li><i class="fa fa-exclamation-triangle" style="color: #d97706;"></i> Always perform your own visual safety check.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card smart-card">
+          <div class="card-body">
+            <div class="smart-card-title">
+              <i class="fa fa-tint" style="color: var(--cam-green);"></i>
+              <h3>Weather &amp; Road Surfaces</h3>
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              Wet roads, ice, and fallen leaves increase stopping distances dramatically. Double your spacing in wet conditions.
+            </p>
+            <ul class="smart-checklist">
+              <li><i class="fa fa-check" style="color: var(--cam-green);"></i> Avoid sharp cornering on painted road markings.</li>
+              <li><i class="fa fa-check" style="color: var(--cam-green);"></i> Increase gap to 2+ wheel lengths in heavy rain.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: R - Relay Signals -->
+    <section id="section-r" class="smart-section">
+      <div class="smart-section-head">
+        <div class="smart-letter-badge smart-letter-r">R</div>
+        <div>
+          <h2>Relay Signals</h2>
+          <p>Pass messages down the line immediately. Silence at the front puts the back in danger.</p>
+        </div>
+      </div>
+
+      <h3 style="margin-bottom: 1rem;"><i class="fa fa-hand-paper-o" style="color: var(--accent); margin-right: 0.4rem;"></i> Standard Hand Signals</h3>
+      <div class="grid grid-4" style="margin-bottom: 2rem;">
+        <div class="card smart-card">
+          <div class="card-body" style="text-align: center;">
+            <div class="signal-icon-circle"><i class="fa fa-hand-o-down"></i></div>
+            <h4 style="margin-bottom: 0.35rem;">Point to Pothole</h4>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">Point directly at road hazard, pothole, or debris on the road surface.</p>
+          </div>
+        </div>
+
+        <div class="card smart-card">
+          <div class="card-body" style="text-align: center;">
+            <div class="signal-icon-circle"><i class="fa fa-hand-rock-o"></i></div>
+            <h4 style="margin-bottom: 0.35rem;">Hand Behind Back</h4>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">Wave hand behind back to direct riders around parked cars or hazards.</p>
+          </div>
+        </div>
+
+        <div class="card smart-card">
+          <div class="card-body" style="text-align: center;">
+            <div class="signal-icon-circle"><i class="fa fa-hand-paper-o"></i></div>
+            <h4 style="margin-bottom: 0.35rem;">Hand Raised Open</h4>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">Raised palm high signals that the group is stopping or slowing down.</p>
+          </div>
+        </div>
+
+        <div class="card smart-card">
+          <div class="card-body" style="text-align: center;">
+            <div class="signal-icon-circle"><i class="fa fa-bicycle"></i></div>
+            <h4 style="margin-bottom: 0.35rem;">Elbow Flick</h4>
+            <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">Flick elbow outward to signal your partner to take over the front turn.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="margin-bottom: 1rem;"><i class="fa fa-bullhorn" style="color: var(--accent); margin-right: 0.4rem;"></i> Interactive Vocal Calls (Click to Demo)</h3>
+      <div class="grid grid-3">
+        <button type="button" onclick="playCall('Car back!')" class="vocal-call-btn">
+          <div>
+            <span class="vocal-call-tag">Rear Traffic</span>
+            <h4>&ldquo;CAR BACK!&rdquo;</h4>
+            <p>Warns group of vehicle approaching from behind.</p>
+          </div>
+          <span class="vocal-speaker"><i class="fa fa-volume-up"></i></span>
+        </button>
+
+        <button type="button" onclick="playCall('Car front!')" class="vocal-call-btn">
+          <div>
+            <span class="vocal-call-tag">Head-On Traffic</span>
+            <h4>&ldquo;CAR FRONT!&rdquo;</h4>
+            <p>Warns of oncoming vehicles on narrow roads.</p>
+          </div>
+          <span class="vocal-speaker"><i class="fa fa-volume-up"></i></span>
+        </button>
+
+        <button type="button" onclick="playCall('Single out!')" class="vocal-call-btn">
+          <div>
+            <span class="vocal-call-tag">Formation Shift</span>
+            <h4>&ldquo;SINGLE OUT!&rdquo;</h4>
+            <p>Move smoothly from 2-abreast into single file line.</p>
+          </div>
+          <span class="vocal-speaker"><i class="fa fa-volume-up"></i></span>
+        </button>
+
+        <button type="button" onclick="playCall('Hole left!')" class="vocal-call-btn">
+          <div>
+            <span class="vocal-call-tag">Surface Hazard</span>
+            <h4>&ldquo;HOLE LEFT / RIGHT!&rdquo;</h4>
+            <p>Combines hand point with clear side call.</p>
+          </div>
+          <span class="vocal-speaker"><i class="fa fa-volume-up"></i></span>
+        </button>
+
+        <button type="button" onclick="playCall('Slowing!')" class="vocal-call-btn">
+          <div>
+            <span class="vocal-call-tag">Speed Change</span>
+            <h4>&ldquo;SLOWING! / STOPPING!&rdquo;</h4>
+            <p>Accompanies raised hand prior to junction or hazard.</p>
+          </div>
+          <span class="vocal-speaker"><i class="fa fa-volume-up"></i></span>
+        </button>
+
+        <button type="button" onclick="playCall('Clear!')" class="vocal-call-btn">
+          <div>
+            <span class="vocal-call-tag">Junction Check</span>
+            <h4>&ldquo;CLEAR!&rdquo;</h4>
+            <p>Confirms junction is clear for tail end of group.</p>
+          </div>
+          <span class="vocal-speaker"><i class="fa fa-volume-up"></i></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION: T - Take a Turn -->
+    <section id="section-t" class="smart-section">
+      <div class="smart-section-head">
+        <div class="smart-letter-badge smart-letter-t">T</div>
+        <div>
+          <h2>Take a Turn</h2>
+          <p>Share the workload. Rotate smoothly without attacking or fracturing the pack.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card smart-card">
+          <div class="card-body">
+            <div class="smart-card-title">
+              <i class="fa fa-refresh" style="color: #7c3aed;"></i>
+              <h3>Through-and-Off Rotation</h3>
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              When rotating, the lead rider eases back slightly, allowing the adjacent line to drift gently past before slotting in behind.
+            </p>
+            <ul class="smart-checklist">
+              <li><i class="fa fa-check" style="color: var(--cam-green);"></i> Never surge forward when moving into the wind.</li>
+              <li><i class="fa fa-check" style="color: var(--cam-green);"></i> Flick elbow to signal transition.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card smart-card">
+          <div class="card-body">
+            <div class="smart-card-title">
+              <i class="fa fa-heartbeat" style="color: #7c3aed;"></i>
+              <h3>Know Your Limits</h3>
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              If you are struggling or tired, sit in at the back of the pack. It is far better to skip a turn than blow up and drop off the group.
+            </p>
+            <ul class="smart-checklist">
+              <li><i class="fa fa-check" style="color: var(--cam-green);"></i> Inform fellow riders if you choose to rest in the draft.</li>
+              <li><i class="fa fa-check" style="color: var(--cam-green);"></i> Take shorter 30-second pulls if feeling fatigued.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card smart-card">
+          <div class="card-body">
+            <div class="smart-card-title">
+              <i class="fa fa-flag-checkered" style="color: #7c3aed;"></i>
+              <h3>No Attacks &amp; Regrouping</h3>
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              Club social rides are non-competitive. Save sprints for designated signs and regroup immediately after hills.
+            </p>
+            <ul class="smart-checklist">
+              <li><i class="fa fa-check" style="color: var(--cam-green);"></i> Wait safely after major climbs for tailenders.</li>
+              <li><i class="fa fa-check" style="color: var(--cam-green);"></i> Ensure no rider gets left stranded behind.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE WIDGET: Quiz / Self-Assessment -->
+    <section id="quiz" class="smart-section no-print">
+      <div class="card">
+        <div class="card-body">
+          <div class="quiz-box">
+            <div style="text-align: center; margin-bottom: 1.5rem;">
+              <span class="badge badge-green" style="margin-bottom: 0.4rem;">Knowledge Check</span>
+              <h2 style="margin: 0.25rem 0;">S.M.A.R.T. Group Riding Self-Assessment</h2>
+              <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem;">
+                Test your group riding knowledge with 5 quick scenario questions.
+              </p>
+            </div>
+
+            <div id="questionBox">
+              <div class="quiz-meta">
+                <span id="questionNum">Question 1 of 5</span>
+                <span id="scoreTracker">Score: 0</span>
+              </div>
+              <h3 id="questionText" style="font-size: 1.15rem; margin-bottom: 0.5rem;">...</h3>
+              <div id="optionsBox" class="quiz-options"></div>
+            </div>
+
+            <div id="resultBox" class="is-hidden" style="text-align: center; padding: 1.5rem 0;">
+              <div class="signal-icon-circle" style="width: 60px; height: 60px; font-size: 1.6rem;">
+                <i class="fa fa-trophy"></i>
+              </div>
+              <h3 style="margin-bottom: 0.4rem;">Quiz Completed!</h3>
+              <p id="finalScoreText" style="color: var(--text-muted); margin-bottom: 1.25rem;">You scored 5 out of 5!</p>
+              <button type="button" onclick="resetQuiz()" class="btn btn-primary btn-sm">Try Again</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRINTABLE CHEATSHEET VIEW -->
+    <section class="smart-section" style="margin-bottom: 1rem;">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem;">
+        <div>
+          <h2 style="margin: 0;">Club Member Pocket Cheatsheet</h2>
+          <p style="margin: 0.2rem 0 0; color: var(--text-muted); font-size: 0.92rem;">Quick reference summary for easy offline printing.</p>
+        </div>
+        <button type="button" onclick="window.print()" class="btn btn-outline btn-sm no-print">
+          <i class="fa fa-print"></i> Print Summary Card
+        </button>
+      </div>
+
+      <div class="cheatsheet-grid">
+        <div class="cheatsheet-item" style="border-top: 3px solid var(--racing-red);">
+          <span class="smart-jump-letter" style="color: var(--racing-red); font-size: 1.35rem;">S</span>
+          <h4>Smooth &amp; Steady</h4>
+          <p>Consistent pace. Call &ldquo;Standing!&rdquo; before pedaling up. Ease over climb crests.</p>
+        </div>
+        <div class="cheatsheet-item" style="border-top: 3px solid #d97706;">
+          <span class="smart-jump-letter" style="color: #d97706; font-size: 1.35rem;">M</span>
+          <h4>Maintain Position</h4>
+          <p>0.5m minimum wheel gap. Never overlap front wheels. Stay handlebar-to-handlebar.</p>
+        </div>
+        <div class="cheatsheet-item" style="border-top: 3px solid var(--cam-green);">
+          <span class="smart-jump-letter" style="color: var(--cam-green); font-size: 1.35rem;">A</span>
+          <h4>Awareness</h4>
+          <p>Look 3&ndash;5 riders ahead. Check junctions independently. Double gap on wet roads.</p>
+        </div>
+        <div class="cheatsheet-item" style="border-top: 3px solid var(--accent);">
+          <span class="smart-jump-letter" style="color: var(--accent); font-size: 1.35rem;">R</span>
+          <h4>Relay Signals</h4>
+          <p>Point at hazards. Call &ldquo;Car Back&rdquo;, &ldquo;Single Out&rdquo;, &ldquo;Slowing&rdquo;. Repeat calls backward.</p>
+        </div>
+        <div class="cheatsheet-item" style="border-top: 3px solid #7c3aed;">
+          <span class="smart-jump-letter" style="color: #7c3aed; font-size: 1.35rem;">T</span>
+          <h4>Take a Turn</h4>
+          <p>Smooth through-and-off rotations. Sit in if tired. Regroup at top of climbs.</p>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Modern Site Footer -->
@@ -107,6 +1093,251 @@
 
   <script>
     w3.includeHTML();
+
+    /* 1. Vocal Call Speech Synthesiser (Web Speech API) */
+    function playCall(phrase) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(phrase);
+        utterance.rate = 1.0;
+        utterance.pitch = 1.1;
+        utterance.volume = 1.0;
+        window.speechSynthesis.speak(utterance);
+      } else {
+        alert('Audio sample: ' + phrase);
+      }
+    }
+
+    /* 2. Search Filter Logic */
+    function filterGuidelines() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      document.querySelectorAll('.smart-card').forEach(card => {
+        const match = card.textContent.toLowerCase().includes(query);
+        card.classList.toggle('is-dimmed', !match);
+      });
+    }
+
+    /* 3. Canvas Interactive Simulator Engine */
+    const canvas = document.getElementById('pacelineCanvas');
+    const ctx = canvas.getContext('2d');
+    let simMode = 'safe';
+    let offset = 0;
+
+    function resizeCanvas() {
+      if (!canvas.parentElement) return;
+      canvas.width = canvas.parentElement.clientWidth;
+      canvas.height = canvas.parentElement.clientHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function setSimMode(mode) {
+      simMode = mode;
+      document.querySelectorAll('.sim-controls button').forEach(btn => {
+        btn.className = 'btn btn-outline btn-sm';
+      });
+      const activeBtn = document.getElementById('btn-mode-' + mode);
+      if (activeBtn) {
+        activeBtn.className = 'btn btn-primary btn-sm';
+      }
+
+      const statusText = document.getElementById('simStatusText');
+      if (mode === 'safe') {
+        statusText.innerHTML = '<i class="fa fa-check-circle" style="color: var(--cam-green); margin-right: 0.4rem;"></i> Standard two-abreast format. Maintaining safe 1-wheel distance.';
+      } else if (mode === 'overlap') {
+        statusText.innerHTML = '<i class="fa fa-exclamation-triangle" style="color: var(--racing-red); margin-right: 0.4rem;"></i> DANGER: Front wheel overlaps rear wheel of lead rider. High crash risk!';
+      } else if (mode === 'single') {
+        statusText.innerHTML = '<i class="fa fa-info-circle" style="color: var(--accent); margin-right: 0.4rem;"></i> Single file line format for narrow roads or heavy oncoming traffic.';
+      }
+    }
+
+    function drawCyclist(x, y, color, label, isOverlap) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.roundRect(x - 6, y - 22, 12, 44, 6);
+      ctx.fill();
+
+      ctx.fillStyle = isOverlap ? '#ef4444' : '#38bdf8';
+      ctx.fillRect(x - 2, y - 32, 4, 12);
+      ctx.fillRect(x - 2, y + 20, 4, 12);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillRect(x - 12, y - 18, 24, 3);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '10px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(label, x, y + 4);
+    }
+
+    function drawRoad() {
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(50, 0); ctx.lineTo(50, canvas.height);
+      ctx.moveTo(canvas.width - 50, 0); ctx.lineTo(canvas.width - 50, canvas.height);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#1e293b';
+      ctx.setLineDash([20, 20]);
+      ctx.lineDashOffset = -offset;
+      ctx.beginPath();
+      ctx.moveTo(canvas.width / 2, 0);
+      ctx.lineTo(canvas.width / 2, canvas.height);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    function animateSimulator() {
+      offset = (offset + 2) % 40;
+      drawRoad();
+
+      const centerX = canvas.width / 2;
+      const centerY = canvas.height / 2;
+
+      if (simMode === 'safe') {
+        drawCyclist(centerX - 35, centerY - 60, '#0284c7', 'Lead L', false);
+        drawCyclist(centerX + 35, centerY - 60, '#0284c7', 'Lead R', false);
+        drawCyclist(centerX - 35, centerY + 60, '#0f766e', 'Rider 3', false);
+        drawCyclist(centerX + 35, centerY + 60, '#0f766e', 'Rider 4', false);
+
+        ctx.strokeStyle = '#10b981';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(centerX - 35, centerY - 20); ctx.lineTo(centerX - 35, centerY + 20);
+        ctx.moveTo(centerX + 35, centerY - 20); ctx.lineTo(centerX + 35, centerY + 20);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      } else if (simMode === 'overlap') {
+        drawCyclist(centerX - 20, centerY - 50, '#0284c7', 'Lead', false);
+        drawCyclist(centerX + 10, centerY - 20, '#e11d48', 'Overlap!', true);
+
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(centerX + 10, centerY - 45, 25, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = '#ef4444';
+        ctx.font = 'bold 11px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('TOUCH ZONE', centerX + 80, centerY - 45);
+      } else if (simMode === 'single') {
+        drawCyclist(centerX, centerY - 90, '#0284c7', 'Rider 1', false);
+        drawCyclist(centerX, centerY - 10, '#0f766e', 'Rider 2', false);
+        drawCyclist(centerX, centerY + 70, '#0f766e', 'Rider 3', false);
+      }
+
+      requestAnimationFrame(animateSimulator);
+    }
+    animateSimulator();
+
+    /* 4. Interactive Quiz Engine */
+    const quizData = [
+      {
+        q: "What should you do before standing up out of the saddle on a hill?",
+        options: [
+          "Brake sharply to get momentum.",
+          "Call 'Standing!' or pat your lower back so the rider behind expects your bike to drop back slightly.",
+          "Sprint forward suddenly.",
+          "Swerve to the side of the road."
+        ],
+        correct: 1
+      },
+      {
+        q: "What is 'wheel overlapping' and why is it dangerous?",
+        options: [
+          "When wheels are inflated to different pressures.",
+          "When your front wheel overlaps the rear wheel of the rider ahead, risking a crash if they swerve.",
+          "When two riders pedal in the same gear.",
+          "When you ride side-by-side on a bike path."
+        ],
+        correct: 1
+      },
+      {
+        q: "When approaching a roundabout, who is responsible for checking if it's clear?",
+        options: [
+          "Only the ride leader at the front.",
+          "Only the back marker.",
+          "Every individual rider must perform their own visual safety check.",
+          "Nobody, group riders have right of way."
+        ],
+        correct: 2
+      },
+      {
+        q: "What does calling 'CAR BACK' mean?",
+        options: [
+          "A car is parked on the left.",
+          "A vehicle is approaching the group from behind.",
+          "You want to reverse your bicycle.",
+          "There is a car coming from an oncoming side road."
+        ],
+        correct: 1
+      },
+      {
+        q: "If you feel fatigued during a long group ride, what is the best SMART practice?",
+        options: [
+          "Attack the group to finish faster.",
+          "Inform fellow riders and sit in at the rear of the pack without taking turns at the front.",
+          "Stop in the middle of the road immediately.",
+          "Push hard on the front until you drop."
+        ],
+        correct: 1
+      }
+    ];
+
+    let currentQ = 0;
+    let score = 0;
+
+    function loadQuestion() {
+      const q = quizData[currentQ];
+      document.getElementById('questionNum').innerText = `Question ${currentQ + 1} of ${quizData.length}`;
+      document.getElementById('scoreTracker').innerText = `Score: ${score}`;
+      document.getElementById('questionText').innerText = q.q;
+
+      const optionsBox = document.getElementById('optionsBox');
+      optionsBox.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quiz-option-btn';
+        btn.innerHTML = `<span>${opt}</span><i class="fa fa-circle-o" style="color: var(--text-light);"></i>`;
+        btn.onclick = () => answerQuestion(idx);
+        optionsBox.appendChild(btn);
+      });
+    }
+
+    function answerQuestion(idx) {
+      if (idx === quizData[currentQ].correct) {
+        score++;
+      }
+      currentQ++;
+      if (currentQ < quizData.length) {
+        loadQuestion();
+      } else {
+        showQuizResults();
+      }
+    }
+
+    function showQuizResults() {
+      document.getElementById('questionBox').classList.add('is-hidden');
+      document.getElementById('resultBox').classList.remove('is-hidden');
+      document.getElementById('finalScoreText').innerText = `You scored ${score} out of ${quizData.length}! ${score === 5 ? 'Perfect score\u2014you are a SMART Group Riding expert!' : 'Good effort! Review the guidelines to brush up.'}`;
+    }
+
+    function resetQuiz() {
+      currentQ = 0;
+      score = 0;
+      document.getElementById('resultBox').classList.add('is-hidden');
+      document.getElementById('questionBox').classList.remove('is-hidden');
+      loadQuestion();
+    }
+
+    loadQuestion();
   </script>
 </body>
 </html>
