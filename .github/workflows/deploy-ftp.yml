@@ -2,13 +2,12 @@ name: Deploy to FTP server
 
 on:
   workflow_dispatch:
-    branches:
-      - master   # restricts the branch dropdown to master only
     inputs:
-      remote_dir:
-        description: "Remote directory on the FTP server"
+      branch:
+        description: "Repository branch to deploy"
         required: true
-        default: "/public_html"   # TODO: change to the real server path before first run
+        default: "master"
+        type: string
       mode:
         description: "Upload mode"
         required: true
@@ -29,23 +28,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.inputs.branch }}
           lfs: true   # *.mp4 videos are LFS-tracked
 
       - name: Install lftp
         run: sudo apt-get update -y && sudo apt-get install -y lftp
-
-      - name: Validate remote_dir
-        id: validate
-        env:
-          REMOTE_DIR: ${{ github.event.inputs.remote_dir }}
-        run: |
-          REMOTE_DIR="${REMOTE_DIR//[[:space:]]/}"
-          while [[ "$REMOTE_DIR" == */ ]]; do REMOTE_DIR="${REMOTE_DIR%/}"; done
-          if [[ -z "$REMOTE_DIR" ]]; then
-            echo "remote_dir must be a non-empty subdirectory of the FTP account, not the root ('/')"
-            exit 1
-          fi
-          echo "remote_dir=$REMOTE_DIR" >> "$GITHUB_OUTPUT"
 
       - name: Upload to FTP
         env:
@@ -53,7 +40,7 @@ jobs:
           FTP_PORT: ${{ secrets.FTP_PORT }}
           FTP_USER: ${{ secrets.FTP_USER }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-          REMOTE_DIR: ${{ steps.validate.outputs.remote_dir }}
+          REMOTE_DIR: public_html
           MODE: ${{ github.event.inputs.mode }}
         run: |
           : "${FTP_HOST:?FTP_HOST secret is not set}"
