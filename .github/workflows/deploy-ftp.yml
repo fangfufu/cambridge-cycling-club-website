@@ -9,6 +9,14 @@ on:
         description: "Remote directory on the FTP server"
         required: true
         default: "/public_html"   # TODO: change to the real server path before first run
+      mode:
+        description: "Upload mode"
+        required: true
+        default: "mirror"
+        type: choice
+        options:
+          - "mirror"      # incremental: upload missing/changed files, delete remote-only ones
+          - "overwrite"   # complete: wipe the target directory, then re-upload everything
 
 concurrency:
   group: "ftp-deploy"
@@ -46,11 +54,27 @@ jobs:
           FTP_USER: ${{ secrets.FTP_USER }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           REMOTE_DIR: ${{ steps.validate.outputs.remote_dir }}
+          MODE: ${{ github.event.inputs.mode }}
         run: |
           : "${FTP_HOST:?FTP_HOST secret is not set}"
           : "${FTP_USER:?FTP_USER secret is not set}"
           : "${FTP_PASSWORD:?FTP_PASSWORD secret is not set}"
           PORT="${FTP_PORT:-21}"
+
+          # In overwrite mode, wipe the remote target first so the deploy is a
+          # clean full re-upload. We do this by mirroring an empty local dir
+          # into the target with --delete: that removes every remote file (the
+          # server-side listing includes dotfiles, so .htaccess/.nojekyll go
+          # too) without needing a fragile glob.
+          WIPE_CMD=""
+          if [[ "$MODE" == "overwrite" ]]; then
+            EMPTY="$(mktemp -d)"
+            WIPE_CMD="mirror -R --delete $EMPTY $REMOTE_DIR"
+          elif [[ "$MODE" != "mirror" ]]; then
+            echo "unknown mode '$MODE' (expected 'mirror' or 'overwrite')" >&2
+            exit 1
+          fi
+
           lftp <<EOF
           set ftp:ssl-allow no
           set ftp:login "$FTP_USER"
@@ -58,6 +82,7 @@ jobs:
           set net:timeout 120
           set net:retries 3
           open ftp://$FTP_HOST:$PORT
+          $WIPE_CMD
           mirror -R --delete --ignore-time --parallel=4 --max-errors=10 public_html $REMOTE_DIR
           bye
           EOF
