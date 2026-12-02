@@ -30,6 +30,7 @@ jobs:
         with:
           ref: ${{ github.event.inputs.branch || github.ref }}
           lfs: true
+          persist-credentials: false
 
       - name: Setup Pages
         uses: actions/configure-pages@v6

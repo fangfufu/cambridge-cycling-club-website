@@ -22,6 +22,9 @@ on:
           - "mirror"      # incremental: upload missing/changed files, delete remote-only ones
           - "overwrite"   # complete: wipe the target directory, then re-upload everything
 
+permissions:
+  contents: read
+
 concurrency:
   group: "ftp-deploy"
   cancel-in-progress: false
@@ -35,6 +38,7 @@ jobs:
         with:
           ref: ${{ github.event.inputs.branch || github.ref }}
           lfs: true   # *.mp4 videos are LFS-tracked
+          persist-credentials: false
 
       - name: Install lftp
         run: sudo apt-get update -y && sudo apt-get install -y lftp
