@@ -1,0 +1,86 @@
+name: Deploy to web server via SSH
+
+on:
+  push:
+    branches:
+      - current
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: "Repository branch to deploy"
+        required: true
+        default: "current"
+        type: string
+      mode:
+        description: "Upload mode"
+        required: true
+        default: "mirror"
+        type: choice
+        options:
+          - "mirror"      # incremental: upload missing/changed files, delete remote-only ones
+          - "overwrite"   # complete: re-upload every file and delete remote-only ones
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "ssh-deploy"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.inputs.branch || github.ref }}
+          lfs: true   # *.mp4 videos are LFS-tracked
+          persist-credentials: false
+
+      - name: Upload via rsync over SSH
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          REMOTE_DIR: public_html
+          MODE: ${{ github.event.inputs.mode || 'mirror' }}
+        run: |
+          : "${SSH_HOST:?SSH_HOST secret is not set}"
+          : "${SSH_USER:?SSH_USER secret is not set}"
+          : "${SSH_PRIVATE_KEY:?SSH_PRIVATE_KEY secret is not set}"
+          PORT="${SSH_PORT:-22}"
+
+          SSH_TMP="$(mktemp -d)"
+          trap 'rm -rf "$SSH_TMP"' EXIT
+
+          KEY_FILE="$SSH_TMP/id_key"
+          KNOWN_HOSTS_FILE="$SSH_TMP/known_hosts"
+          printf '%s\n' "$SSH_PRIVATE_KEY" > "$KEY_FILE"
+          chmod 600 "$KEY_FILE"
+
+          if [[ -n "$SSH_KNOWN_HOSTS" ]]; then
+            printf '%s\n' "$SSH_KNOWN_HOSTS" > "$KNOWN_HOSTS_FILE"
+            HOST_KEY_CHECKING="yes"
+          else
+            : > "$KNOWN_HOSTS_FILE"
+            HOST_KEY_CHECKING="accept-new"
+          fi
+          chmod 600 "$KNOWN_HOSTS_FILE"
+
+          if [[ "$MODE" == "mirror" ]]; then
+            COMPARE_FLAG="--checksum"
+          elif [[ "$MODE" == "overwrite" ]]; then
+            COMPARE_FLAG="--ignore-times"
+          else
+            echo "unknown mode '$MODE' (expected 'mirror' or 'overwrite')" >&2
+            exit 1
+          fi
+
+          SSH_CMD="ssh -p $PORT -i $KEY_FILE -o UserKnownHostsFile=$KNOWN_HOSTS_FILE -o StrictHostKeyChecking=$HOST_KEY_CHECKING -o BatchMode=yes"
+
+          rsync -rltz --delete "$COMPARE_FLAG" --itemize-changes \
+            -e "$SSH_CMD" \
+            public_html/ "${SSH_USER}@${SSH_HOST}:${REMOTE_DIR}/"

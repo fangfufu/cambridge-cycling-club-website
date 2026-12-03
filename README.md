@@ -60,12 +60,12 @@ git push origin current
 
 ### 4. Automatic deployment
 
-Pushing changes under `public_html/**` to `current` automatically triggers the
-**Deploy to FTP server** GitHub Actions workflow
-(`.github/workflows/deploy-ftp.yml`), which mirrors `public_html/` to the live
-web server using `lftp`.
+Pushing changes to `current` automatically triggers the
+**Deploy to web server via SSH** GitHub Actions workflow
+(`.github/workflows/deploy-ssh.yml`), which mirrors `public_html/` to the live
+web server using `rsync` over SSH.
 
-> **Important:** The FTP workflow runs in `mirror` mode with `--delete`,
+> **Important:** The SSH workflow runs in `mirror` mode with `--delete`,
 > meaning any file you delete from `public_html/` in git will also be deleted
 > from the live server.
 
@@ -75,10 +75,10 @@ web server using `lftp`.
 
 All workflows are defined in `.github/workflows/`:
 
-- **`deploy-ftp.yml`** — Triggers on push to `current` (`public_html/**`) or
-  manual dispatch. Mirrors `public_html/` to the live FTP server. Manual runs
-  can choose `mirror` (incremental) or `overwrite` (wipes remote `public_html`
-  first, then re-uploads everything).
+- **`deploy-ssh.yml`** — Triggers on push to `current` or manual dispatch.
+  Mirrors `public_html/` to the live web server using `rsync` over SSH. Manual
+  runs can choose `mirror` (incremental checksum sync) or `overwrite`
+  (re-uploads every file and deletes remote-only ones).
 - **`deploy.yml`** — Manual only (`workflow_dispatch`). Deploys `public_html/`
   to GitHub Pages (copies `404.shtml` to `404.html` if needed and adds
   `.nojekyll`).
@@ -100,12 +100,13 @@ regex for that domain to `.lycheeignore`.
 
 ---
 
-## Repository Secrets (for FTP Deployment)
+## Repository Secrets (for SSH Deployment)
 
 If you ever need to move hosting or rotate credentials, update these GitHub
 repository secrets (**Settings → Secrets and variables → Actions**):
 
-- `FTP_HOST` (required) — FTP server hostname
-- `FTP_USER` (required) — FTP username
-- `FTP_PASSWORD` (required) — FTP password
-- `FTP_PORT` (optional) — defaults to `21`
+- `SSH_HOST` (required) — SSH server hostname
+- `SSH_USER` (required) — SSH username
+- `SSH_PRIVATE_KEY` (required) — SSH private key (OpenSSH format)
+- `SSH_PORT` (optional) — defaults to `22`
+- `SSH_KNOWN_HOSTS` (optional) — output of `ssh-keyscan` for strict host key verification (defaults to `accept-new` if unset)
