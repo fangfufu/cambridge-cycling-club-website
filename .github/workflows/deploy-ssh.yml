@@ -37,7 +37,9 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: ${{ github.event.inputs.branch || github.ref }}
-          lfs: true   # *.mp4 videos are LFS-tracked
+          # *.mp4 videos are LFS-tracked (418 MB) and rarely change; only pull
+          # LFS on manual overwrite runs, and exclude *.mp4 in mirror mode.
+          lfs: ${{ github.event.inputs.mode == 'overwrite' }}
           persist-credentials: false
 
       - name: Upload via rsync over SSH
@@ -72,8 +74,10 @@ jobs:
           fi
           chmod 600 "$KNOWN_HOSTS_FILE"
 
+          RSYNC_EXTRA_ARGS=()
           if [[ "$MODE" == "mirror" ]]; then
             COMPARE_FLAG="--checksum"
+            RSYNC_EXTRA_ARGS+=(--exclude=*.mp4)
           elif [[ "$MODE" == "overwrite" ]]; then
             COMPARE_FLAG="--ignore-times"
           else
@@ -83,6 +87,6 @@ jobs:
 
           SSH_CMD="ssh -p $PORT -i $KEY_FILE -o UserKnownHostsFile=$KNOWN_HOSTS_FILE -o StrictHostKeyChecking=$HOST_KEY_CHECKING -o BatchMode=yes"
 
-          rsync -rltz --delete "$COMPARE_FLAG" --itemize-changes \
+          rsync -rltz --delete "$COMPARE_FLAG" "${RSYNC_EXTRA_ARGS[@]}" --itemize-changes \
             -e "$SSH_CMD" \
             public_html/ "${SSH_USER}@${SSH_HOST}:${REMOTE_DIR}/"

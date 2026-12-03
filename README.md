@@ -76,10 +76,10 @@ web server using `rsync` over SSH.
 All workflows are defined in `.github/workflows/`:
 
 - **`deploy-ssh.yml`** — Triggers on push to `current` (`public_html/**`) or
-  manual dispatch.
-  Mirrors `public_html/` to the live web server using `rsync` over SSH. Manual
-  runs can choose `mirror` (incremental checksum sync) or `overwrite`
-  (re-uploads every file and deletes remote-only ones).
+  manual dispatch. Mirrors `public_html/` to the live web server using `rsync`
+  over SSH. Manual runs can choose `mirror` (incremental checksum sync,
+  skipping LFS `*.mp4` files) or `overwrite` (pulls LFS and re-uploads every
+  file, deleting remote-only ones).
 - **`deploy.yml`** — Manual only (`workflow_dispatch`). Deploys `public_html/`
   to GitHub Pages (copies `404.shtml` to `404.html` if needed and adds
   `.nojekyll`).
