@@ -60,7 +60,7 @@ git push origin current
 
 ### 4. Automatic deployment
 
-Pushing changes to `current` automatically triggers the
+Pushing changes under `public_html/**` to `current` automatically triggers the
 **Deploy to web server via SSH** GitHub Actions workflow
 (`.github/workflows/deploy-ssh.yml`), which mirrors `public_html/` to the live
 web server using `rsync` over SSH.
@@ -75,7 +75,8 @@ web server using `rsync` over SSH.
 
 All workflows are defined in `.github/workflows/`:
 
-- **`deploy-ssh.yml`** — Triggers on push to `current` or manual dispatch.
+- **`deploy-ssh.yml`** — Triggers on push to `current` (`public_html/**`) or
+  manual dispatch.
   Mirrors `public_html/` to the live web server using `rsync` over SSH. Manual
   runs can choose `mirror` (incremental checksum sync) or `overwrite`
   (re-uploads every file and deletes remote-only ones).
