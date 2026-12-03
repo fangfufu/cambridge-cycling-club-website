@@ -90,8 +90,12 @@ All workflows are defined in `.github/workflows/`:
 - **`lint-workflows.yml`** — Triggers on push/PR to `current`
   (`.github/workflows/**`). Lints GitHub Actions workflows with `actionlint`
   and `zizmor`.
-- **`codeql.yml`** — Triggers on push/PR to `current` and weekly on Mondays at
-  02:30 UTC. Runs CodeQL security analysis on JavaScript and GitHub Actions.
+- **`codeql-js.yml`** — Triggers on push/PR to `current` (`public_html/**`),
+  weekly on Mondays at 02:30 UTC, or manual dispatch. Runs CodeQL security
+  analysis on JavaScript.
+- **`codeql-actions.yml`** — Triggers on push/PR to `current` (`.github/**`),
+  weekly on Mondays at 02:30 UTC, or manual dispatch. Runs CodeQL security
+  analysis on GitHub Actions.
 
 ### Link checker notes (`.lycheeignore`)
 

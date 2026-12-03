@@ -1,12 +1,18 @@
-name: CodeQL
+name: CodeQL (JavaScript)
 
 on:
   push:
     branches:
       - current
+    paths:
+      - "public_html/**"
+      - ".github/workflows/codeql-js.yml"
   pull_request:
     branches:
       - current
+    paths:
+      - "public_html/**"
+      - ".github/workflows/codeql-js.yml"
   schedule:
     # Weekly on Mondays at 02:30 UTC to catch newly disclosed vulnerabilities
     - cron: "30 2 * * 1"
@@ -19,15 +25,8 @@ permissions:
 
 jobs:
   analyze:
-    name: Analyze (${{ matrix.language }})
+    name: Analyze (javascript-typescript)
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        language:
-          - actions
-          - javascript-typescript
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -37,9 +36,9 @@ jobs:
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4
         with:
-          languages: ${{ matrix.language }}
+          languages: javascript-typescript
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v4
         with:
-          category: "/language:${{ matrix.language }}"
+          category: "/language:javascript-typescript"
