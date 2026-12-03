@@ -1401,19 +1401,6 @@ body.flex,
   gap: 0.4rem;
 }
 
-.blog-post-permalink {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--accent);
-  text-decoration: none;
-  margin-left: auto;
-}
-
-.blog-post-permalink:hover {
-  color: var(--accent-hover);
-  text-decoration: underline;
-}
-
 .blog-feed-actions {
   display: flex;
   flex-direction: column;

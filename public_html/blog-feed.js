@@ -144,17 +144,10 @@
         }
       }
     }
-    footer.appendChild(tagsWrap);
-
-    var readLink = document.createElement('a');
-    readLink.href = postUrl;
-    readLink.target = '_blank';
-    readLink.rel = 'noopener';
-    readLink.className = 'blog-post-permalink';
-    readLink.innerHTML = 'View on Blogspot <i class="fa fa-external-link" aria-hidden="true"></i>';
-    footer.appendChild(readLink);
-
-    article.appendChild(footer);
+    if (tagsWrap.childNodes.length > 0) {
+      footer.appendChild(tagsWrap);
+      article.appendChild(footer);
+    }
     return article;
   }
 
